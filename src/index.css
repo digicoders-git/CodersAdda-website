@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
   --color-primary: #004bfe;
   --color-secondary: #00113f;
   --color-accent-green: #26954f;

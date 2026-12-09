@@ -126,6 +126,20 @@ export const fetchBlogById = async (id) => {
   }
 };
 
+export const fetchBlogCategories = async () => {
+  try {
+    const res = await fetch(`${API_BASE_URL}/blog-category/get?isActive=true&limit=100`);
+    const data = await res.json();
+    if (data.success && Array.isArray(data.data)) {
+      return data.data;
+    }
+    return [];
+  } catch (error) {
+    console.error("Error fetching blog categories:", error);
+    return [];
+  }
+};
+
 export const fetchServices = async () => {
   try {
     const res = await fetch(`${API_BASE_URL}/service/get?targetPlatform=website&isActive=true&limit=100`);

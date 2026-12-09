@@ -1,15 +1,36 @@
 import React, { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
+import PageHero from '../components/PageHero';
 import Footer from '../components/Footer';
-import { 
-  Mail, Phone, MapPin, Send, MessageSquare, 
-  User, Smartphone, HelpCircle, CheckCircle, AlertCircle, Clock, ChevronRight
+import Lottie from 'lottie-react';
+import contactAnimation from '../animtedSVG/contact.json';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  MessageSquare,
+  User,
+  Smartphone,
+  HelpCircle,
+  CheckCircle,
+  AlertCircle,
+  Clock,
+  ChevronRight,
+  ExternalLink,
 } from 'lucide-react';
 import { createSupportTicket } from '../apis/websiteApi';
 
+const CONTAINER_CLASS = 'w-full max-w-[1480px] mx-auto px-4 sm:px-8 lg:px-12';
+const CARD_SHADOW = {
+  backgroundColor: '#FFFFFF',
+  border: '1px solid #E2E8F0',
+  boxShadow: '0 8px 26px rgba(0, 17, 63, 0.06)',
+};
+
 const ContactUs = () => {
   const { colors } = useTheme();
-  
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -17,11 +38,11 @@ const ContactUs = () => {
     category: 'Other Query',
     subject: '',
     message: '',
-    source: 'Website'
+    source: 'Website',
   });
 
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState(null); // 'success' or 'error'
+  const [status, setStatus] = useState(null);
   const [messageText, setMessageText] = useState('');
 
   const handleChange = (e) => {
@@ -46,7 +67,7 @@ const ContactUs = () => {
           category: 'Other Query',
           subject: '',
           message: '',
-          source: 'Website'
+          source: 'Website',
         });
       } else {
         setStatus('error');
@@ -63,272 +84,401 @@ const ContactUs = () => {
 
   const contactDetails = [
     {
-      icon: <Phone size={22} />,
-      title: 'Call Us',
+      icon: <Phone size={20} />,
+      title: 'Call Us Directly',
       details: ['+91 6393430756'],
+      href: 'tel:+916393430756',
       color: colors.primary,
-      bgColor: `${colors.primary}10`,
-      borderColor: `${colors.primary}20`
+      bgColor: `${colors.primary}12`,
     },
     {
-      icon: <Mail size={22} />,
-      title: 'Email Us',
+      icon: <Mail size={20} />,
+      title: 'Email Support',
       details: ['digicoderstech@gmail.com'],
-      color: colors.secondary,
-      bgColor: `${colors.secondary}10`,
-      borderColor: `${colors.secondary}20`
+      href: 'mailto:digicoderstech@gmail.com',
+      color: '#10B981',
+      bgColor: '#10B98114',
     },
     {
-      icon: <MapPin size={22} />,
-      title: 'Visit Us',
-      details: ['2nd Floor, B, 36, near Ram Ram Bank Chauraha,', 'Sector O, Aliganj, Lucknow, Uttar Pradesh 226021'],
-      color: '#EAB308',
-      bgColor: '#EAB30810',
-      borderColor: '#EAB30825'
+      icon: <MapPin size={20} />,
+      title: 'Campus Address',
+      details: ['2nd Floor, B-36, Near Ram Ram Bank Chauraha, Sector O, Aliganj, Lucknow 226021'],
+      color: '#dca85d',
+      bgColor: '#dca85d18',
     },
     {
-      icon: <Clock size={22} />,
+      icon: <Clock size={20} />,
       title: 'Working Hours',
-      details: ['Mon - Fri, 9:00 AM - 6:00 PM'],
-      color: colors.primary,
-      bgColor: `${colors.primary}10`,
-      borderColor: `${colors.primary}20`
-    }
+      details: ['Mon – Fri: 9:00 AM – 6:00 PM', 'Saturday Support Available'],
+      color: '#8B5CF6',
+      bgColor: '#8B5CF614',
+    },
   ];
 
   return (
-    <div className="w-full min-h-screen overflow-x-hidden pt-14" style={{ backgroundColor: '#FAF9F6' }}>
-      
+    <div
+      className="w-full min-h-screen overflow-x-clip bg-slate-50/40"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
       {/* Hero Header Section */}
-      <section className="relative px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-4 pb-12 z-10">
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 backdrop-blur-md shadow-sm"
-            style={{ 
-              backgroundColor: `${colors.primary}10`,
-              border: `1px solid ${colors.primary}20`
+      <PageHero
+        badgeIcon={<MessageSquare size={14} />}
+        badgeText="GET IN TOUCH"
+        title="We'd Love to"
+        highlight="Hear From You"
+        description="Have questions about our training courses, app features, assessments, or career guidance? Reach out and our support team will assist you shortly."
+        rightContent={
+          <div
+            className="w-full max-w-lg rounded-lg p-4 sm:p-6"
+            style={{
+              background: 'linear-gradient(145deg, #F8FAFC 0%, #F0F6FF 55%, #FFFFFF 100%)',
+              border: `1px solid ${colors.border}`,
+              boxShadow: '0 20px 50px rgba(0, 17, 63, 0.06)',
             }}
           >
-            <MessageSquare size={15} style={{ color: colors.primary }} />
-            <span className="text-xs font-bold uppercase tracking-wider" style={{ color: colors.primary }}>
-              Get In Touch
-            </span>
+            <Lottie
+              animationData={contactAnimation}
+              loop={true}
+              autoplay={true}
+              className="w-full h-[240px] sm:h-[280px]"
+            />
           </div>
-          
-          <h1 className="text-4xl sm:text-5xl font-extrabold mb-5 tracking-tight leading-tight" style={{ color: colors.textPrimary }}>
-            We'd Love to <span style={{ color: colors.primary }}>Hear From You</span>
-          </h1>
-          
-          <p className="text-base sm:text-lg leading-relaxed opacity-95" style={{ color: colors.textSecondary }}>
-            Have questions about our training courses, app features, or career opportunities? Reach out, and our expert support team will assist you shortly!
-          </p>
+        }
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href="tel:+916393430756"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border bg-white transition-all hover:-translate-y-0.5 shadow-sm"
+            style={{
+              borderColor: colors.border,
+              color: colors.textPrimary,
+            }}
+          >
+            <Phone size={15} style={{ color: colors.primary }} />
+            <span>+91 6393430756</span>
+          </a>
+          <a
+            href="mailto:digicoderstech@gmail.com"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border bg-white transition-all hover:-translate-y-0.5 shadow-sm"
+            style={{
+              borderColor: colors.border,
+              color: colors.textPrimary,
+            }}
+          >
+            <Mail size={15} style={{ color: colors.primary }} />
+            <span>digicoderstech@gmail.com</span>
+          </a>
+        </div>
+      </PageHero>
+
+      {/* Contact Info Cards Row */}
+      <section className={`${CONTAINER_CLASS} pt-8 sm:pt-10 pb-6`}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {contactDetails.map((item, idx) => (
+            <div
+              key={idx}
+              className="p-5 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between"
+              style={CARD_SHADOW}
+            >
+              <div>
+                <div
+                  className="w-11 h-11 rounded-lg flex items-center justify-center mb-4"
+                  style={{ backgroundColor: item.bgColor, color: item.color }}
+                >
+                  {item.icon}
+                </div>
+                <h3
+                  className="text-xs font-bold uppercase tracking-wider mb-1.5"
+                  style={{ color: colors.textSecondary }}
+                >
+                  {item.title}
+                </h3>
+                {item.details.map((detail, dIdx) =>
+                  item.href ? (
+                    <a
+                      key={dIdx}
+                      href={item.href}
+                      className="block text-sm sm:text-base font-bold leading-snug hover:text-[#004bfe] transition-colors break-words"
+                      style={{ color: colors.textPrimary }}
+                    >
+                      {detail}
+                    </a>
+                  ) : (
+                    <p
+                      key={dIdx}
+                      className="text-sm font-medium leading-relaxed break-words"
+                      style={{ color: colors.textPrimary }}
+                    >
+                      {detail}
+                    </p>
+                  )
+                )}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Main Layout Grid */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-28 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          
-          {/* Left Column: Contact Cards */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
-              {contactDetails.map((item, idx) => (
-                <div 
-                  key={idx} 
-                  className="flex gap-4 p-5 rounded-2xl border bg-white/80 backdrop-blur-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group"
-                  style={{ 
-                    borderColor: `${colors.border}15`,
-                    boxShadow: '0 10px 30px -15px rgba(0,0,0,0.05)'
-                  }}
-                >
-                  <div className="p-3 rounded-xl flex-shrink-0 flex items-center justify-center self-center transition-transform group-hover:scale-110" 
-                    style={{ 
-                      backgroundColor: item.bgColor,
-                      border: `1px solid ${item.borderColor}`,
-                      color: item.color
+      {/* Main Split Card: Message Form + Location Map */}
+      <section className={`${CONTAINER_CLASS} pb-14 pt-2`}>
+        <div
+          className="rounded-xl p-5 sm:p-8 lg:p-10 bg-white border"
+          style={{
+            borderColor: colors.border,
+            boxShadow: '0 14px 40px rgba(0, 17, 63, 0.08)',
+          }}
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left/Main Column: Support Form */}
+            <div className="lg:col-span-7 flex flex-col justify-between">
+              <div>
+                <div className="mb-6">
+                  <span
+                    className="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider mb-2"
+                    style={{ backgroundColor: colors.bgAccent, color: colors.primary }}
+                  >
+                    SUPPORT &amp; INQUIRY
+                  </span>
+                  <h2
+                    className="text-2xl sm:text-3xl font-bold tracking-tight"
+                    style={{ color: colors.textPrimary }}
+                  >
+                    Send us a <span style={{ color: colors.primary }}>Message</span>
+                  </h2>
+                  <p className="text-sm mt-1.5" style={{ color: colors.textSecondary }}>
+                    Fill out the form below and our team will respond to your query as soon as possible.
+                  </p>
+                </div>
+
+                {status && (
+                  <div
+                    className="flex items-start gap-3 p-3.5 rounded-lg mb-5 text-sm border font-medium"
+                    style={{
+                      backgroundColor: status === 'success' ? '#F0FDF4' : '#FEF2F2',
+                      borderColor: status === 'success' ? '#BBF7D0' : '#FECACA',
+                      color: status === 'success' ? '#166534' : '#991B1B',
                     }}
                   >
-                    {item.icon}
+                    {status === 'success' ? (
+                      <CheckCircle size={18} className="shrink-0 mt-0.5 text-emerald-600" />
+                    ) : (
+                      <AlertCircle size={18} className="shrink-0 mt-0.5 text-red-600" />
+                    )}
+                    <span>{messageText}</span>
                   </div>
-                  <div className="flex-1">
-                    <h3 className="text-sm font-bold uppercase tracking-wider mb-1" style={{ color: colors.textSecondary }}>{item.title}</h3>
-                    {item.details.map((detail, dIdx) => (
-                      <p key={dIdx} className="text-base font-semibold leading-relaxed" style={{ color: colors.textPrimary }}>{detail}</p>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+                )}
 
-            {/* Embedded Location Map Card */}
-            <div 
-              className="rounded-3xl overflow-hidden border p-2.5 bg-white shadow-lg flex-1 min-h-[260px] flex flex-col"
-              style={{ 
-                borderColor: `${colors.border}15`,
-                boxShadow: '0 20px 40px -20px rgba(0,0,0,0.05)'
-              }}
-            >
-              <iframe 
-                title="DigiCoders Location Map"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.028975971485!2d80.9470183!3d26.9046469!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd90f852511b%3A0xea3004cdf494ecbb!2sDigiCoders%20Technologies%20Private%20Limited!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
-                className="w-full h-full rounded-2xl border-0 flex-1 min-h-[220px]" 
-                allowFullScreen="" 
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </div>
-          </div>
-
-          {/* Right Column: Support Form Card */}
-          <div 
-            className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border shadow-2xl relative overflow-hidden flex flex-col justify-between"
-            style={{ 
-              borderColor: `${colors.border}15`,
-              boxShadow: '0 25px 50px -12px rgba(0,0,0,0.08)'
-            }}
-          >
-            {/* Top decorative solid bar */}
-            <div className="absolute top-0 left-0 right-0 h-1.5" style={{ backgroundColor: colors.primary }}></div>
-            
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold mb-2" style={{ color: colors.textPrimary }}>Send us a message</h2>
-              <p className="text-sm mb-6 opacity-80" style={{ color: colors.textSecondary }}>Fill out the form below, and we'll reply to your query as soon as possible.</p>
-              
-              {status && (
-                <div 
-                  className={`flex gap-3 p-4.5 rounded-2xl mb-6 text-sm border font-medium`}
-                  style={{ 
-                    backgroundColor: status === 'success' ? '#F0FDF4' : '#FEF2F2',
-                    borderColor: status === 'success' ? '#DCFCE7' : '#FEE2E2',
-                    color: status === 'success' ? '#166534' : '#991B1B'
-                  }}
-                >
-                  {status === 'success' ? <CheckCircle size={20} className="shrink-0 text-emerald-600" /> : <AlertCircle size={20} className="shrink-0 text-red-600" />}
-                  <span>{messageText}</span>
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider block opacity-75" style={{ color: colors.textPrimary }}>Full Name *</label>
-                    <div className="relative">
-                      <User size={17} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-40 transition-colors duration-300" style={{ color: colors.textPrimary }} />
-                      <input 
-                        type="text" 
-                        required
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="John Doe"
-                        className="w-full pl-11 pr-4 py-3 rounded-2xl border outline-none text-sm transition-all duration-300 bg-slate-50 border-slate-200 focus:bg-white focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10"
-                        style={{ color: colors.textPrimary }}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider block opacity-75" style={{ color: colors.textPrimary }}>Email Address *</label>
-                    <div className="relative">
-                      <Mail size={17} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-40 transition-colors duration-300" style={{ color: colors.textPrimary }} />
-                      <input 
-                        type="email" 
-                        required
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="john@example.com"
-                        className="w-full pl-11 pr-4 py-3 rounded-2xl border outline-none text-sm transition-all duration-300 bg-slate-50 border-slate-200 focus:bg-white focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10"
-                        style={{ color: colors.textPrimary }}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider block opacity-75" style={{ color: colors.textPrimary }}>Mobile Number</label>
-                    <div className="relative">
-                      <Smartphone size={17} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-40 transition-colors duration-300" style={{ color: colors.textPrimary }} />
-                      <input 
-                        type="tel" 
-                        name="mobile"
-                        value={formData.mobile}
-                        onChange={handleChange}
-                        placeholder="+91 99999 99999"
-                        className="w-full pl-11 pr-4 py-3 rounded-2xl border outline-none text-sm transition-all duration-300 bg-slate-50 border-slate-200 focus:bg-white focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10"
-                        style={{ color: colors.textPrimary }}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider block opacity-75" style={{ color: colors.textPrimary }}>Query Category *</label>
-                    <div className="relative">
-                      <HelpCircle size={17} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-40" style={{ color: colors.textPrimary }} />
-                      <select
-                        name="category"
-                        value={formData.category}
-                        onChange={handleChange}
-                        className="w-full pl-11 pr-10 py-3 rounded-2xl border outline-none text-sm appearance-none cursor-pointer transition-all duration-300 bg-slate-50 border-slate-200 focus:bg-white focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10"
-                        style={{ color: colors.textPrimary }}
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label
+                        className="text-xs font-bold uppercase tracking-wider block"
+                        style={{ color: colors.textSecondary }}
                       >
-                        <option value="Course Query">Course Query</option>
-                        <option value="Payment & Refund">Payment & Refund</option>
-                        <option value="Job & Internship">Job & Internship</option>
-                        <option value="Certificate Issue">Certificate Issue</option>
-                        <option value="Technical Problem">Technical Problem</option>
-                        <option value="Other Query">Other Query</option>
-                      </select>
-                      <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none opacity-50">
-                        <ChevronRight size={16} className="rotate-90" />
+                        Full Name *
+                      </label>
+                      <div className="relative">
+                        <User
+                          size={15}
+                          className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50"
+                          style={{ color: colors.textPrimary }}
+                        />
+                        <input
+                          type="text"
+                          required
+                          name="name"
+                          value={formData.name}
+                          onChange={handleChange}
+                          placeholder="Enter your name"
+                          className="w-full pl-10 pr-4 py-2.5 rounded-lg border outline-none text-sm transition-all bg-slate-50/70 border-slate-200 focus:bg-white focus:border-[#004bfe]"
+                          style={{ color: colors.textPrimary }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        className="text-xs font-bold uppercase tracking-wider block"
+                        style={{ color: colors.textSecondary }}
+                      >
+                        Email Address *
+                      </label>
+                      <div className="relative">
+                        <Mail
+                          size={15}
+                          className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50"
+                          style={{ color: colors.textPrimary }}
+                        />
+                        <input
+                          type="email"
+                          required
+                          name="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                          placeholder="you@example.com"
+                          className="w-full pl-10 pr-4 py-2.5 rounded-lg border outline-none text-sm transition-all bg-slate-50/70 border-slate-200 focus:bg-white focus:border-[#004bfe]"
+                          style={{ color: colors.textPrimary }}
+                        />
                       </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider block opacity-75" style={{ color: colors.textPrimary }}>Subject *</label>
-                  <input 
-                    type="text" 
-                    required
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    placeholder="Briefly state the topic of your query"
-                    className="w-full px-4 py-3 rounded-2xl border outline-none text-sm transition-all duration-300 bg-slate-50 border-slate-200 focus:bg-white focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10"
-                    style={{ color: colors.textPrimary }}
-                  />
-                </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label
+                        className="text-xs font-bold uppercase tracking-wider block"
+                        style={{ color: colors.textSecondary }}
+                      >
+                        Mobile Number
+                      </label>
+                      <div className="relative">
+                        <Smartphone
+                          size={15}
+                          className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50"
+                          style={{ color: colors.textPrimary }}
+                        />
+                        <input
+                          type="tel"
+                          name="mobile"
+                          value={formData.mobile}
+                          onChange={handleChange}
+                          placeholder="+91 99999 99999"
+                          className="w-full pl-10 pr-4 py-2.5 rounded-lg border outline-none text-sm transition-all bg-slate-50/70 border-slate-200 focus:bg-white focus:border-[#004bfe]"
+                          style={{ color: colors.textPrimary }}
+                        />
+                      </div>
+                    </div>
 
-                <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider block opacity-75" style={{ color: colors.textPrimary }}>Your Message *</label>
-                  <textarea 
-                    required
-                    name="message"
-                    rows={4}
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Write details of your query here..."
-                    className="w-full px-4 py-3.5 rounded-2xl border outline-none text-sm resize-none transition-all duration-300 bg-slate-50 border-slate-200 focus:bg-white focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10"
-                    style={{ color: colors.textPrimary }}
-                  />
-                </div>
+                    <div className="space-y-1.5">
+                      <label
+                        className="text-xs font-bold uppercase tracking-wider block"
+                        style={{ color: colors.textSecondary }}
+                      >
+                        Query Category *
+                      </label>
+                      <div className="relative">
+                        <HelpCircle
+                          size={15}
+                          className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50"
+                          style={{ color: colors.textPrimary }}
+                        />
+                        <select
+                          name="category"
+                          value={formData.category}
+                          onChange={handleChange}
+                          className="w-full pl-10 pr-9 py-2.5 rounded-lg border outline-none text-sm appearance-none cursor-pointer transition-all bg-slate-50/70 border-slate-200 focus:bg-white focus:border-[#004bfe]"
+                          style={{ color: colors.textPrimary }}
+                        >
+                          <option value="Course Query">Course Query</option>
+                          <option value="Payment & Refund">Payment &amp; Refund</option>
+                          <option value="Job & Internship">Job &amp; Internship</option>
+                          <option value="Certificate Issue">Certificate Issue</option>
+                          <option value="Technical Problem">Technical Problem</option>
+                          <option value="Other Query">Other Query</option>
+                        </select>
+                        <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none opacity-50">
+                          <ChevronRight size={15} className="rotate-90" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
 
-                <button 
-                  type="submit"
-                  disabled={loading}
-                  className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-2xl font-bold text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-[1.01] active:scale-95 cursor-pointer disabled:opacity-50 disabled:scale-100 group"
-                  style={{ 
-                    backgroundColor: colors.primary
-                  }}
+                  <div className="space-y-1.5">
+                    <label
+                      className="text-xs font-bold uppercase tracking-wider block"
+                      style={{ color: colors.textSecondary }}
+                    >
+                      Subject *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      name="subject"
+                      value={formData.subject}
+                      onChange={handleChange}
+                      placeholder="Briefly state the topic of your query"
+                      className="w-full px-3.5 py-2.5 rounded-lg border outline-none text-sm transition-all bg-slate-50/70 border-slate-200 focus:bg-white focus:border-[#004bfe]"
+                      style={{ color: colors.textPrimary }}
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      className="text-xs font-bold uppercase tracking-wider block"
+                      style={{ color: colors.textSecondary }}
+                    >
+                      Your Message *
+                    </label>
+                    <textarea
+                      required
+                      name="message"
+                      rows={4}
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Write details of your query here..."
+                      className="w-full px-3.5 py-2.5 rounded-lg border outline-none text-sm resize-none transition-all bg-slate-50/70 border-slate-200 focus:bg-white focus:border-[#004bfe]"
+                      style={{ color: colors.textPrimary }}
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3 px-8 rounded-lg font-semibold text-sm text-white shadow-md hover:opacity-95 transition-all cursor-pointer disabled:opacity-50 group"
+                    style={{ backgroundColor: colors.primary }}
+                  >
+                    <span>{loading ? 'Submitting...' : 'Send Message'}</span>
+                    <Send
+                      size={15}
+                      className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5"
+                    />
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            {/* Right Column: Embedded Map + Direct Support Box */}
+            <div className="lg:col-span-5 flex flex-col gap-5">
+              <div
+                className="rounded-xl overflow-hidden border bg-slate-100 flex-1 min-h-[340px] flex flex-col"
+                style={{ borderColor: colors.border }}
+              >
+                <iframe
+                  title="DigiCoders Location Map"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.028975971485!2d80.9470183!3d26.9046469!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd90f852511b%3A0xea3004cdf494ecbb!2sDigiCoders%20Technologies%20Private%20Limited!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                  className="w-full h-full border-0 flex-1 min-h-[300px]"
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+
+              <div
+                className="p-5 rounded-xl text-white flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center lg:items-start xl:items-center justify-between gap-4"
+                style={{
+                  background: 'linear-gradient(135deg, #00113f 0%, #004bfe 100%)',
+                }}
+              >
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-blue-200 mb-1">
+                    VISIT OUR TRAINING CENTER
+                  </p>
+                  <p className="text-sm font-semibold text-white">
+                    DigiCoders Technologies, Sector O, Aliganj, Lucknow
+                  </p>
+                </div>
+                <a
+                  href="https://maps.google.com/?q=DigiCoders+Technologies+Private+Limited+Lucknow"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white text-[#00113f] font-bold text-xs shrink-0 hover:bg-blue-50 transition-colors"
                 >
-                  {loading ? 'Submitting...' : 'Send Message'}
-                  <Send size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5" />
-                </button>
-              </form>
+                  <span>Directions</span>
+                  <ExternalLink size={13} />
+                </a>
+              </div>
             </div>
           </div>
-
         </div>
       </section>
 

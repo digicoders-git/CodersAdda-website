@@ -1,324 +1,380 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { useTheme } from '../context/ThemeContext';
-import Navbar from '../components/Navbar';
+import PageHero from '../components/PageHero';
 import Footer from '../components/Footer';
 import Lottie from 'lottie-react';
 import companyAnimation from '../animtedSVG/company.json';
-import { 
-  Building2, Target, Rocket, Shield, Users, Award, 
-  Code, Smartphone, Palette, Database, Globe, BookOpen,
-  ChevronRight, Sparkles, TrendingUp, Zap, Lightbulb,
-  GraduationCap, Briefcase, Star, ArrowRight
+import {
+  Building2,
+  Target,
+  Rocket,
+  Shield,
+  Users,
+  Code,
+  Smartphone,
+  Palette,
+  Database,
+  BookOpen,
+  Sparkles,
+  TrendingUp,
+  Zap,
+  Lightbulb,
+  GraduationCap,
+  Briefcase,
+  CheckCircle,
+  ArrowRight,
+  Layers,
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
+const CONTAINER_CLASS = 'w-full max-w-[1480px] mx-auto px-4 sm:px-8 lg:px-12';
+const HEADING_CLASS = 'text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2]';
+const CARD_STYLE = {
+  backgroundColor: '#FFFFFF',
+  border: '1px solid #E2E8F0',
+  boxShadow: '0 8px 24px rgba(0, 17, 63, 0.06)',
+};
+
 const AboutUs = () => {
   const { colors } = useTheme();
-  const [activeTab, setActiveTab] = useState('mission');
 
   const services = [
     {
-      icon: <Code size={24} />,
+      icon: <Code size={22} />,
       title: 'Web Development',
-      description: 'Responsive and scalable websites and applications',
-      color: '#3B82F6'
+      description: 'Responsive, high-performance websites and modern full-stack web applications.',
+      color: '#004bfe',
     },
     {
-      icon: <Smartphone size={24} />,
+      icon: <Smartphone size={22} />,
       title: 'Mobile App Development',
-      description: 'Android and iOS platforms development',
-      color: '#10B981'
+      description: 'Native and cross-platform Android & iOS applications engineered for scale.',
+      color: '#10B981',
     },
     {
-      icon: <Palette size={24} />,
+      icon: <Palette size={22} />,
       title: 'Graphic & UI/UX Design',
-      description: 'User-friendly and visually engaging interfaces',
-      color: '#8B5CF6'
+      description: 'Clean, user-centered interfaces, wireframes, and cohesive brand design systems.',
+      color: '#8B5CF6',
     },
     {
-      icon: <Database size={24} />,
-      title: 'Data Analytics',
-      description: 'Data-driven decision-making solutions',
-      color: '#F59E0B'
-    }
+      icon: <Database size={22} />,
+      title: 'Data Analytics & Cloud',
+      description: 'Actionable data dashboards, backend automation, and reliable cloud deployments.',
+      color: '#dca85d',
+    },
   ];
 
   const trainingPrograms = [
-    'Practical, hands-on learning',
-    'Project-based training with real-world use cases',
-    'Beginner to advanced learning paths',
-    'Skills aligned with current industry demands'
+    'Practical, hands-on coding sessions from day one',
+    'Project-based training backed by real-world use cases',
+    'Structured beginner-to-advanced developer roadmaps',
+    'Skills directly aligned with 2026 hiring demands',
   ];
 
   const coreValues = [
     {
       title: 'Practical Learning',
-      description: 'Focus on skills that can be applied in real projects',
+      description: 'Every concept is reinforced through real implementation and working projects.',
       icon: <Zap size={20} />,
-      color: colors.primary
+      color: colors.primary,
     },
     {
       title: 'Quality & Integrity',
-      description: 'Maintain high standards in both training and development',
+      description: 'High engineering and mentorship standards across training and software delivery.',
       icon: <Shield size={20} />,
-      color: '#10B981'
+      color: '#10B981',
     },
     {
       title: 'Accessibility',
-      description: 'Make learning and technology available to a wide audience',
+      description: 'Making quality technical education affordable and accessible to every learner.',
       icon: <Users size={20} />,
-      color: '#8B5CF6'
+      color: '#8B5CF6',
     },
     {
-      title: 'Innovation',
-      description: 'Continuously improve tools, content, and learning methods',
+      title: 'Continuous Innovation',
+      description: 'Regularly upgrading our curriculum, assessments, and interactive learning tools.',
       icon: <Lightbulb size={20} />,
-      color: '#F59E0B'
-    }
+      color: '#dca85d',
+    },
   ];
 
   return (
-    <div className="w-full min-h-screen overflow-x-hidden" style={{ backgroundColor: colors.white }}>
-      {/* <Navbar /> */}
-
+    <div
+      className="w-full min-h-screen overflow-x-clip bg-white"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
       {/* Hero Section */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-10 pb-1">
-        <div className="flex flex-col lg:flex-row items-center gap-12">
-          <div className="flex-1">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-2"
-              style={{ 
-                backgroundColor: `${colors.primary}15`,
-                border: `1px solid ${colors.primary}30`
-              }}
-            >
-              <Building2 size={16} style={{ color: colors.primary }} />
-              <span className="text-sm font-semibold" style={{ color: colors.primary }}>
-                ABOUT CODERSADDA
-              </span>
-            </div>
-
-            {/* Main Heading */}
-            <h1 className="text-4xl sm:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
-              <span style={{ color: colors.textPrimary }}>Empowering </span>
-              <span style={{ color: colors.primary }}>Learners</span>
-              <br />
-              <span style={{ color: colors.textPrimary }}>with </span>
-              <span style={{ color: colors.primary }}>Digital Skills</span>
-            </h1>
-
-            {/* Description */}
-            <p className="text-lg leading-relaxed mb-8 opacity-80 max-w-2xl"
-              style={{ color: colors.textSecondary }}>
-              An education-focused technology company committed to empowering learners with 
-              practical digital skills and career-oriented knowledge at the intersection of 
-              technology development and professional training.
-            </p>
-
-            {/* Stats */}
-            <div className="flex flex-wrap gap-8 mb-8">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg" style={{ backgroundColor: `${colors.primary}10` }}>
-                  <Users size={20} style={{ color: colors.primary }} />
-                </div>
-                <div>
-                  <div className="text-xl font-bold" style={{ color: colors.textPrimary }}>50K+</div>
-                  <div className="text-sm opacity-70" style={{ color: colors.textSecondary }}>Learners</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg" style={{ backgroundColor: `${colors.primary}10` }}>
-                  <BookOpen size={20} style={{ color: colors.primary }} />
-                </div>
-                <div>
-                  <div className="text-xl font-bold" style={{ color: colors.textPrimary }}>300+</div>
-                  <div className="text-sm opacity-70" style={{ color: colors.textSecondary }}>Courses</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg" style={{ backgroundColor: `${colors.primary}10` }}>
-                  <Briefcase size={20} style={{ color: colors.primary }} />
-                </div>
-                <div>
-                  <div className="text-xl font-bold" style={{ color: colors.textPrimary }}>10+ Years</div>
-                  <div className="text-sm opacity-70" style={{ color: colors.textSecondary }}>Experience</div>
-                </div>
-              </div>
-            </div>
-
-            {/* CTA */}
-            <NavLink 
-              to="/download"
-              className="inline-flex items-center gap-3 px-8 py-3 rounded-xl font-semibold text-lg 
-                       transition-all duration-300 hover:scale-105 hover:shadow-lg"
-              style={{ 
-                backgroundColor: colors.primary,
-                color: colors.white
-              }}
-            >
-              {/* <Sparkles size={20} /> */}
-              Start Learning
-            </NavLink>
+      <PageHero
+        badgeIcon={<Building2 size={14} />}
+        badgeText="ABOUT CODERSADDA"
+        title="Empowering Learners with"
+        highlight="Digital Skills"
+        description="An education-focused technology company committed to empowering learners with practical digital skills and career-oriented knowledge at the intersection of software engineering and guided training."
+        rightContent={
+          <div
+            className="w-full max-w-lg rounded-lg p-4 sm:p-6"
+            style={{
+              background: 'linear-gradient(145deg, #F8FAFC 0%, #F0F6FF 55%, #FFFFFF 100%)',
+              border: `1px solid ${colors.border}`,
+              boxShadow: '0 20px 50px rgba(0, 17, 63, 0.06)',
+            }}
+          >
+            <Lottie
+              animationData={companyAnimation}
+              loop={true}
+              autoplay={true}
+              className="w-full h-[240px] sm:h-[280px]"
+            />
           </div>
-
-          {/* Right Side - Animation */}
-          <div className="flex-1">
-            <div className="relative">
-              <div className="relative mx-auto max-w-lg">
-                <div className="relative overflow-hidden rounded-3xl">
-                  <Lottie 
-                    animationData={companyAnimation}
-                    loop={true}
-                    autoplay={true}
-                    className="w-full h-auto"
-                  />
-                </div>
-              </div>
+        }
+      >
+        {/* Stats */}
+        <div className="grid grid-cols-3 gap-3 mb-6 max-w-md">
+          <div
+            className="p-3 rounded-lg border flex items-center gap-2.5"
+            style={{ backgroundColor: colors.white, borderColor: colors.border }}
+          >
+            <div className="p-2 rounded-md shrink-0" style={{ backgroundColor: colors.primaryLight }}>
+              <Users size={18} style={{ color: colors.primary }} />
+            </div>
+            <div>
+              <div className="text-base font-bold leading-tight" style={{ color: colors.textPrimary }}>50K+</div>
+              <div className="text-[11px]" style={{ color: colors.textSecondary }}>Learners</div>
+            </div>
+          </div>
+          <div
+            className="p-3 rounded-lg border flex items-center gap-2.5"
+            style={{ backgroundColor: colors.white, borderColor: colors.border }}
+          >
+            <div className="p-2 rounded-md shrink-0" style={{ backgroundColor: colors.primaryLight }}>
+              <BookOpen size={18} style={{ color: colors.primary }} />
+            </div>
+            <div>
+              <div className="text-base font-bold leading-tight" style={{ color: colors.textPrimary }}>300+</div>
+              <div className="text-[11px]" style={{ color: colors.textSecondary }}>Courses</div>
+            </div>
+          </div>
+          <div
+            className="p-3 rounded-lg border flex items-center gap-2.5"
+            style={{ backgroundColor: colors.white, borderColor: colors.border }}
+          >
+            <div className="p-2 rounded-md shrink-0" style={{ backgroundColor: colors.primaryLight }}>
+              <Briefcase size={18} style={{ color: colors.primary }} />
+            </div>
+            <div>
+              <div className="text-base font-bold leading-tight" style={{ color: colors.textPrimary }}>10+ Yrs</div>
+              <div className="text-[11px]" style={{ color: colors.textSecondary }}>Experience</div>
             </div>
           </div>
         </div>
-      </section>
 
-      {/* Services Section */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-10">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4" style={{ color: colors.textPrimary }}>
-            Our <span style={{ color: colors.primary }}>Services</span>
+        <NavLink
+          to="/download"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 shadow-md"
+          style={{
+            backgroundColor: colors.primary,
+            color: colors.white,
+          }}
+        >
+          <span>Start Learning</span>
+          <ArrowRight size={16} />
+        </NavLink>
+      </PageHero>
+
+      {/* Our Services Section */}
+      <section className={`${CONTAINER_CLASS} py-10 sm:py-12`}>
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <div
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-md mb-2.5"
+            style={{
+              backgroundColor: colors.bgAccent,
+              border: `1px solid ${colors.primary}20`,
+            }}
+          >
+            <Layers size={13} style={{ color: colors.primary }} />
+            <span className="text-xs font-semibold tracking-wide" style={{ color: colors.primary }}>
+              WHAT WE BUILD &amp; TEACH
+            </span>
+          </div>
+          <h2 className={HEADING_CLASS} style={{ color: colors.textPrimary }}>
+            Our <span style={{ color: colors.primary }}>Core Capabilities</span>
           </h2>
-          <p className="text-lg opacity-80 max-w-2xl mx-auto" style={{ color: colors.textSecondary }}>
-            Professional services in multiple technology domains
+          <p className="text-sm sm:text-base mt-2" style={{ color: colors.textSecondary }}>
+            Professional engineering solutions and hands-on training across modern technology domains
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {services.map((service, index) => (
-            <div 
+            <div
               key={index}
-              className="group p-6 shadow rounded-2xl transition-all duration-300 hover:scale-105 hover:shadow-xl"
-              style={{ 
-                backgroundColor: 'rgba(255, 255, 255, 0.9)',
-                border: `1px solid ${colors.border}20`,
-                backdropFilter: 'blur(10px)'
-              }}
+              className="group p-6 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between"
+              style={CARD_STYLE}
             >
-              <div className="w-14 h-14 rounded-xl mb-6 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12"
-                style={{ 
-                  backgroundColor: `${service.color}15`,
-                  color: service.color
-                }}
-              >
-                {service.icon}
+              <div>
+                <div
+                  className="w-12 h-12 rounded-lg mb-4 flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
+                  style={{
+                    backgroundColor: `${service.color}14`,
+                    color: service.color,
+                  }}
+                >
+                  {service.icon}
+                </div>
+                <h3 className="text-lg font-bold mb-2" style={{ color: colors.textPrimary }}>
+                  {service.title}
+                </h3>
+                <p className="text-sm leading-relaxed" style={{ color: colors.textSecondary }}>
+                  {service.description}
+                </p>
               </div>
-              <h3 className="text-xl font-bold mb-3" style={{ color: colors.textPrimary }}>
-                {service.title}
-              </h3>
-              <p className="text-sm opacity-80" style={{ color: colors.textSecondary }}>
-                {service.description}
-              </p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Vision & Mission Section */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-10">
-        <div className="rounded-3xl p-8 lg:p-12"
-          style={{ 
-            background: `linear-gradient(135deg, ${colors.primary}10, ${colors.secondary}10)`,
-            border: `1px solid ${colors.border}20`
-          }}
-        >
-          <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
-            {/* Vision */}
-            <div className="flex-1">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 rounded-xl" style={{ backgroundColor: `${colors.primary}20` }}>
-                  <Target size={24} style={{ color: colors.primary }} />
+      <section className="w-full bg-slate-50/70 border-y" style={{ borderColor: colors.divider }}>
+        <div className={`${CONTAINER_CLASS} py-10 sm:py-12`}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Vision Card */}
+            <div className="p-6 sm:p-8 rounded-xl flex flex-col justify-between" style={CARD_STYLE}>
+              <div>
+                <div className="flex items-center gap-3.5 mb-5">
+                  <div
+                    className="w-11 h-11 rounded-lg flex items-center justify-center shrink-0"
+                    style={{ backgroundColor: colors.bgAccent, color: colors.primary }}
+                  >
+                    <Target size={22} />
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: colors.primary }}>
+                      PURPOSE
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-bold" style={{ color: colors.textPrimary }}>
+                      Our Vision
+                    </h3>
+                  </div>
                 </div>
-                <h3 className="text-2xl font-bold" style={{ color: colors.textPrimary }}>Our Vision</h3>
+                <p className="text-sm sm:text-base leading-relaxed" style={{ color: colors.textSecondary }}>
+                  To make quality technical education accessible, affordable, and genuinely practical for every student. We believe tech learning should be inclusive, project-driven, and focused on job-ready capabilities rather than theory alone.
+                </p>
               </div>
-              <p className="text-lg leading-relaxed opacity-80" style={{ color: colors.textSecondary }}>
-                To make quality technical education accessible, affordable, and practical for everyone. 
-                We believe learning should be inclusive, flexible, and focused on real skills rather than theory alone.
-              </p>
             </div>
 
-            {/* Mission */}
-            <div className="flex-1">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 rounded-xl" style={{ backgroundColor: `${colors.primary}20` }}>
-                  <Rocket size={24} style={{ color: colors.primary }} />
+            {/* Mission Card */}
+            <div className="p-6 sm:p-8 rounded-xl flex flex-col justify-between" style={CARD_STYLE}>
+              <div>
+                <div className="flex items-center gap-3.5 mb-5">
+                  <div
+                    className="w-11 h-11 rounded-lg flex items-center justify-center shrink-0"
+                    style={{ backgroundColor: '#FEF3C7', color: '#B45309' }}
+                  >
+                    <Rocket size={22} />
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: '#B45309' }}>
+                      DIRECTION
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-bold" style={{ color: colors.textPrimary }}>
+                      Our Mission
+                    </h3>
+                  </div>
                 </div>
-                <h3 className="text-2xl font-bold" style={{ color: colors.textPrimary }}>Our Mission</h3>
+                <ul className="space-y-3">
+                  {[
+                    'Build structured, industry-relevant learning content',
+                    'Bridge the gap between college theory and real development',
+                    'Provide affordable courses, tests, and verified job updates',
+                    'Encourage continuous skill growth through live mentorship',
+                  ].map((item, index) => (
+                    <li key={index} className="flex items-start gap-2.5 text-sm sm:text-base">
+                      <CheckCircle size={17} className="shrink-0 mt-0.5" style={{ color: colors.primary }} />
+                      <span style={{ color: colors.textSecondary }}>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="space-y-3">
-                {[
-                  'Build industry-relevant learning content',
-                  'Help students become job-ready',
-                  'Provide affordable learning solutions',
-                  'Encourage continuous learning'
-                ].map((item, index) => (
-                  <li key={index} className="flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: colors.primary }}></div>
-                    <span className="font-medium" style={{ color: colors.textSecondary }}>{item}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Training Programs */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-10">
-        <div className="flex flex-col lg:flex-row gap-12">
-          <div className="flex-1">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6" style={{ color: colors.textPrimary }}>
-              Training & <span style={{ color: colors.primary }}>Skill Development</span>
+      {/* Training & Skill Development + Why Choose CodersAdda */}
+      <section className={`${CONTAINER_CLASS} py-10 sm:py-12`}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-7 flex flex-col justify-center">
+            <div
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-md mb-3 self-start"
+              style={{
+                backgroundColor: colors.bgAccent,
+                border: `1px solid ${colors.primary}20`,
+              }}
+            >
+              <GraduationCap size={14} style={{ color: colors.primary }} />
+              <span className="text-xs font-semibold tracking-wide" style={{ color: colors.primary }}>
+                TRAINING PROGRAMS
+              </span>
+            </div>
+            <h2 className={`${HEADING_CLASS} mb-3`} style={{ color: colors.textPrimary }}>
+              Training &amp; <span style={{ color: colors.primary }}>Skill Development</span>
             </h2>
-            <p className="text-lg leading-relaxed mb-8 opacity-80" style={{ color: colors.textSecondary }}>
-              Structured training programs designed to help learners gain practical experience 
-              and job-ready skills, bridging the gap between academic learning and real-world requirements.
+            <p className="text-sm sm:text-base leading-relaxed mb-6" style={{ color: colors.textSecondary }}>
+              Structured training programs designed to help learners gain hands-on engineering experience and job-ready confidence—bridging academic learning with real production standards.
             </p>
-            
-            <div className="space-y-4">
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {trainingPrograms.map((program, index) => (
-                <div key={index} className="flex items-start gap-4 p-4 rounded-xl"
-                  style={{ backgroundColor: `${colors.primary}08` }}>
-                  <GraduationCap size={20} style={{ color: colors.primary }} />
-                  <span className="font-medium" style={{ color: colors.textSecondary }}>{program}</span>
+                <div
+                  key={index}
+                  className="flex items-start gap-3 p-4 rounded-lg border bg-white"
+                  style={{
+                    borderColor: colors.border,
+                    boxShadow: '0 4px 14px rgba(0, 17, 63, 0.04)',
+                  }}
+                >
+                  <CheckCircle size={18} className="shrink-0 mt-0.5" style={{ color: colors.primary }} />
+                  <span className="text-sm font-medium leading-snug" style={{ color: colors.textPrimary }}>
+                    {program}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="flex-1">
-            <div className="p-8 rounded-3xl"
-              style={{ 
-                backgroundColor: colors.primary,
-                color: colors.white
+          <div className="lg:col-span-5">
+            <div
+              className="h-full p-7 sm:p-8 rounded-xl text-white flex flex-col justify-between border"
+              style={{
+                background: 'linear-gradient(145deg, #00113f 0%, #004bfe 100%)',
+                borderColor: 'rgba(255,255,255,0.12)',
+                boxShadow: '0 16px 40px rgba(0, 17, 63, 0.18)',
               }}
             >
-              <div className="flex items-center gap-3 mb-6">
-                <TrendingUp size={28} />
-                <h3 className="text-2xl font-bold">Why Choose CodersAdda</h3>
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-11 h-11 rounded-lg bg-white/15 flex items-center justify-center">
+                    <TrendingUp size={22} />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold">Why Choose CodersAdda</h3>
+                </div>
+                <p className="text-sm sm:text-base text-blue-100 leading-relaxed mb-6">
+                  Powered by DigiCoders Technologies, CodersAdda combines real software development experience with structured mentorship so learners understand how technology actually ships in the industry.
+                </p>
               </div>
-              <p className="text-lg mb-6 opacity-90">
-                Combines real software development experience with structured training programs. 
-                Learners benefit from industry exposure, practical projects, and guidance that 
-                helps them understand how technology works in real-world environments.
-              </p>
-              <div className="flex items-center gap-2 text-sm opacity-90">
-                <Star size={16} fill="currentColor" />
-                <span>Industry experts as instructors</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm opacity-90 mt-2">
-                <Star size={16} fill="currentColor" />
-                <span>Real-world project experience</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm opacity-90 mt-2">
-                <Star size={16} fill="currentColor" />
-                <span>Career-focused curriculum</span>
+
+              <div className="space-y-3 pt-4 border-t border-white/15 text-sm">
+                {[
+                  'Industry practitioners & full-stack mentors as instructors',
+                  'Real-world project architecture & deployment workflows',
+                  'Career-focused curriculum, quizzes & placement guidance',
+                ].map((point, idx) => (
+                  <div key={idx} className="flex items-center gap-2.5 text-blue-50">
+                    <Sparkles size={15} className="text-[#dca85d] shrink-0" />
+                    <span>{point}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -326,93 +382,82 @@ const AboutUs = () => {
       </section>
 
       {/* Core Values */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-10">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4" style={{ color: colors.textPrimary }}>
-            Our <span style={{ color: colors.primary }}>Core Values</span>
-          </h2>
-          <p className="text-lg opacity-80 max-w-2xl mx-auto" style={{ color: colors.textSecondary }}>
-            The principles that guide our approach to technology and education
-          </p>
-        </div>
+      <section className="w-full bg-slate-50/70 border-t" style={{ borderColor: colors.divider }}>
+        <div className={`${CONTAINER_CLASS} py-10 sm:py-12`}>
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <h2 className={HEADING_CLASS} style={{ color: colors.textPrimary }}>
+              Our <span style={{ color: colors.primary }}>Core Values</span>
+            </h2>
+            <p className="text-sm sm:text-base mt-2" style={{ color: colors.textSecondary }}>
+              The principles that guide our approach to technology, mentorship, and student success
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {coreValues.map((value, index) => (
-            <div 
-              key={index}
-              className="group p-6 rounded-2xl transition-all duration-300 hover:scale-105"
-              style={{ 
-                backgroundColor: 'rgba(255, 255, 255, 0.9)',
-                border: `1px solid ${colors.border}20`,
-                backdropFilter: 'blur(10px)'
-              }}
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 rounded-lg transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12"
-                  style={{ 
-                    backgroundColor: `${value.color}15`,
-                    color: value.color
-                  }}
-                >
-                  {value.icon}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {coreValues.map((value, index) => (
+              <div
+                key={index}
+                className="group p-6 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg h-full"
+                style={CARD_STYLE}
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div
+                    className="w-10 h-10 rounded-lg shrink-0 flex items-center justify-center"
+                    style={{
+                      backgroundColor: `${value.color}15`,
+                      color: value.color,
+                    }}
+                  >
+                    {value.icon}
+                  </div>
+                  <h3 className="text-base sm:text-lg font-bold" style={{ color: colors.textPrimary }}>
+                    {value.title}
+                  </h3>
                 </div>
-                <h3 className="text-xl font-bold" style={{ color: colors.textPrimary }}>{value.title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: colors.textSecondary }}>
+                  {value.description}
+                </p>
               </div>
-              <p className="text-sm opacity-80" style={{ color: colors.textSecondary }}>
-                {value.description}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      {/* <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-10">
-        <div className="rounded-3xl p-8 lg:p-12 text-center relative overflow-hidden"
-          style={{ 
-            background: `linear-gradient(135deg, ${colors.primary}, ${colors.secondary})`,
+      {/* Clean Bottom CTA Banner */}
+      <section className={`${CONTAINER_CLASS} py-10 sm:py-12`}>
+        <div
+          className="rounded-xl p-6 sm:p-10 text-white flex flex-col lg:flex-row items-center justify-between gap-6 border"
+          style={{
+            background: 'linear-gradient(120deg, #00113f 0%, #004bfe 100%)',
+            borderColor: 'rgba(255,255,255,0.12)',
+            boxShadow: '0 14px 38px rgba(0, 17, 63, 0.16)',
           }}
         >
-          <div className="relative z-10">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6 text-white">
-              Grow with DigiCoders
+          <div className="max-w-2xl text-center lg:text-left">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-2">
+              Grow with CodersAdda by DigiCoders
             </h2>
-            <p className="text-lg opacity-90 mb-8 max-w-2xl mx-auto text-white">
-              Whether you are a student, a professional, or an organization, DigiCoders 
-              aims to support your growth through practical learning, modern technology, 
-              and career-focused solutions.
+            <p className="text-sm sm:text-base text-blue-100/90">
+              Whether you are a college student, job seeker, or developer, explore our services or connect with our team for guided training.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <NavLink 
-                to="/courses"
-                className="inline-flex items-center justify-center gap-3 px-8 py-3 rounded-xl font-semibold 
-                         transition-all duration-300 hover:scale-105 hover:shadow-lg"
-                style={{ 
-                  backgroundColor: 'white',
-                  color: colors.primary,
-                }}
-              >
-                <BookOpen size={20} />
-                Explore Courses
-                <ArrowRight size={20} />
-              </NavLink>
-              <NavLink 
-                to="/contact"
-                className="inline-flex items-center justify-center gap-3 px-8 py-3 rounded-xl font-semibold 
-                         transition-all duration-300 hover:scale-105 hover:shadow-lg"
-                style={{ 
-                  backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                  color: 'white',
-                  border: '1px solid rgba(255, 255, 255, 0.3)',
-                }}
-              >
-                <Users size={20} />
-                Get in Touch
-              </NavLink>
-            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <NavLink
+              to="/services"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white text-[#00113f] font-bold text-sm shadow-md transition-all hover:-translate-y-0.5"
+            >
+              <span>Explore Services</span>
+              <ArrowRight size={15} />
+            </NavLink>
+            <NavLink
+              to="/contact"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/25 transition-all"
+            >
+              <span>Contact Us</span>
+            </NavLink>
           </div>
         </div>
-      </section> */}
+      </section>
 
       <Footer />
     </div>
