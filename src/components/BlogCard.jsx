@@ -49,8 +49,11 @@ const BlogCard = memo(({ blog, colors }) => {
       }}
     >
       <div>
-        {/* Full-bleed Thumbnail Header */}
-        <div className="relative w-full h-56 sm:h-60 overflow-hidden bg-slate-50 border-b" style={{ borderColor: colors.divider }}>
+        {/* Thumbnail Header (Full uncropped image) */}
+        <div
+          className="relative w-full h-56 sm:h-60 overflow-hidden bg-white border-b flex items-center justify-center p-2"
+          style={{ borderColor: colors.divider }}
+        >
           <img
             src={imageSrc}
             alt={blog.title || 'Blog Article'}
@@ -61,41 +64,36 @@ const BlogCard = memo(({ blog, colors }) => {
               }
               e.target.src = nextSrc;
             }}
-            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
             loading="lazy"
           />
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(0, 17, 63, 0.16) 0%, rgba(0, 17, 63, 0) 45%, rgba(0, 17, 63, 0.12) 100%)',
-            }}
-          />
-          <span
-            className="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-sm text-[10px] font-bold uppercase tracking-wider backdrop-blur-md shadow-md border"
-            style={{
-              backgroundColor: 'rgba(255, 255, 255, 0.95)',
-              color: colors.primary,
-              borderColor: 'rgba(0, 75, 254, 0.18)',
-            }}
-          >
-            {blog.category?.name || 'Article'}
-          </span>
         </div>
 
         {/* Content Body */}
         <div className="p-6 pb-4">
-          {/* Clean Meta Row */}
-          <div className="flex flex-wrap items-center gap-3 text-xs font-medium mb-3.5" style={{ color: colors.textMuted }}>
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar size={13} style={{ color: colors.primary }} />
-              <span>{formattedDate}</span>
+          {/* Category Badge + Clean Meta Row */}
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <span
+              className="inline-flex items-center px-2.5 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-wider border"
+              style={{
+                backgroundColor: colors.bgAccent,
+                color: colors.primary,
+                borderColor: 'rgba(0, 75, 254, 0.18)',
+              }}
+            >
+              {blog.category?.name || 'Article'}
             </span>
-            <span className="text-slate-300">|</span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock size={13} style={{ color: '#dca85d' }} />
-              <span>{readTimeLabel}</span>
-            </span>
+            <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium" style={{ color: colors.textMuted }}>
+              <span className="inline-flex items-center gap-1">
+                <Calendar size={13} style={{ color: colors.primary }} />
+                <span>{formattedDate}</span>
+              </span>
+              <span className="text-slate-300">|</span>
+              <span className="inline-flex items-center gap-1">
+                <Clock size={13} style={{ color: '#dca85d' }} />
+                <span>{readTimeLabel}</span>
+              </span>
+            </div>
           </div>
 
           {/* Title */}

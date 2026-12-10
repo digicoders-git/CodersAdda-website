@@ -508,7 +508,7 @@ const BlogDetails = () => {
 
               {/* Featured Thumbnail Image */}
               <div
-                className="w-full h-[260px] sm:h-[380px] lg:h-[420px] rounded-xl overflow-hidden my-6 bg-slate-100 border"
+                className="w-full max-h-[460px] rounded-xl overflow-hidden my-6 bg-white border flex items-center justify-center p-2"
                 style={{ borderColor: colors.divider }}
               >
                 <img
@@ -521,7 +521,7 @@ const BlogDetails = () => {
                     }
                     e.target.src = nextSrc;
                   }}
-                  className="w-full h-full object-cover"
+                  className="w-full max-h-[440px] object-contain"
                 />
               </div>
 
