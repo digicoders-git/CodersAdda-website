@@ -3,6 +3,7 @@ import Footer from '../components/Footer';
 import PageHero from '../components/PageHero';
 import CategoriesSection from '../components/CategoriesSection';
 import SubscriptionPlansSection from '../components/SubscriptionPlansSection';
+import ScrollReveal from '../components/ScrollReveal';
 import { formatCategoriesWithCounts } from '../utils/courseCategoryHelpers';
 import Lottie from 'lottie-react';
 import softwareAnimation from '../animtedSVG/Software.json';
@@ -182,7 +183,7 @@ const Services = () => {
 
   return (
     <div
-      className="w-full min-h-screen overflow-x-hidden relative bg-white"
+      className="w-full min-h-screen overflow-x-clip relative bg-white"
       style={{ fontFamily: "'Roboto', sans-serif" }}
     >
       {/* Hero Header */}
@@ -236,15 +237,20 @@ const Services = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            {servicesList.map((service) => (
-              <div
+            {servicesList.map((service, idx) => (
+              <ScrollReveal
                 key={service.id}
-                className="p-5 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between border relative bg-white"
-                style={{
-                  borderColor: colors.border,
-                  boxShadow: '0 6px 22px rgba(0, 17, 63, 0.06)',
-                }}
+                direction={idx % 2 === 0 ? 'left' : 'right'}
+                delay={(idx % 3) * 80}
+                className="h-full"
               >
+                <div
+                  className="p-5 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between border relative bg-white h-full"
+                  style={{
+                    borderColor: colors.border,
+                    boxShadow: '0 6px 22px rgba(0, 17, 63, 0.06)',
+                  }}
+                >
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div
@@ -316,7 +322,8 @@ const Services = () => {
                     className="transition-transform group-hover:translate-x-1"
                   />
                 </a>
-              </div>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         )}
@@ -339,7 +346,7 @@ const Services = () => {
             }}
           >
             {/* Left Content */}
-            <div className="lg:col-span-7 text-left">
+            <ScrollReveal direction="left" className="lg:col-span-7 text-left">
               <div
                 className="inline-flex items-center gap-2 px-3 py-1 rounded-md mb-4"
                 style={{
@@ -421,10 +428,10 @@ const Services = () => {
                   <span className="text-base font-bold tracking-wide text-white">Google Play</span>
                 </div>
               </a>
-            </div>
+            </ScrollReveal>
 
             {/* Right Phone Mockup */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <ScrollReveal direction="right" delay={100} className="lg:col-span-5 flex justify-center lg:justify-end">
               <div className="relative w-[240px] h-[440px] bg-slate-900 rounded-[28px] p-3 shadow-xl border-4 border-slate-800 flex flex-col overflow-hidden">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-4 bg-slate-900 rounded-b-xl z-30 flex items-center justify-center gap-1.5">
                   <div className="w-8 h-0.5 bg-slate-700 rounded-full" />
@@ -441,7 +448,7 @@ const Services = () => {
                   />
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

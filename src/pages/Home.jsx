@@ -8,6 +8,7 @@ import Footer from '../components/Footer';
 import CategoriesSection from '../components/CategoriesSection';
 import SubscriptionPlansSection from '../components/SubscriptionPlansSection';
 import BlogCard from '../components/BlogCard';
+import ScrollReveal from '../components/ScrollReveal';
 import { formatCategoriesWithCounts, normalizeMediaUrl } from '../utils/courseCategoryHelpers';
 import { useTheme } from '../context/ThemeContext';
 import {
@@ -506,7 +507,7 @@ const Home = () => {
 
   return (
     <div
-      className="w-full min-h-screen overflow-x-hidden relative bg-white"
+      className="w-full min-h-screen overflow-x-clip relative bg-white"
       style={{ fontFamily: "'Roboto', sans-serif" }}
     >
       {/* Hero Section */}
@@ -516,7 +517,7 @@ const Home = () => {
 
       {/* Featured Courses Section */}
       <section className={`${CONTAINER_CLASS} py-8 sm:py-10`}>
-        <div className="relative mb-6 text-center">
+        <ScrollReveal direction="left" className="relative mb-6 text-center">
           <div className="max-w-2xl mx-auto">
             <div
               className="inline-flex items-center gap-2 px-3 py-1 rounded-md mb-2.5"
@@ -568,10 +569,11 @@ const Home = () => {
               <ChevronRight size={20} />
             </button>
           </div>
-        </div>
+        </ScrollReveal>
 
-        <Swiper
-          onSwiper={(swiper) => (swiperRef.current = swiper)}
+        <ScrollReveal direction="right" delay={80}>
+          <Swiper
+            onSwiper={(swiper) => (swiperRef.current = swiper)}
           modules={[Autoplay, Navigation]}
           spaceBetween={18}
           slidesPerView={1}
@@ -589,7 +591,8 @@ const Home = () => {
               <CourseCard course={course} colors={colors} />
             </SwiperSlide>
           ))}
-        </Swiper>
+          </Swiper>
+        </ScrollReveal>
       </section>
 
       {/* Top Categories Section */}
@@ -598,18 +601,25 @@ const Home = () => {
       {/* Popular Courses Section */}
       {popularCoursesList.length > 0 && (
         <section className={`${CONTAINER_CLASS} py-8 sm:py-10`}>
-          <div className="text-center max-w-2xl mx-auto mb-6">
+          <ScrollReveal direction="right" className="text-center max-w-2xl mx-auto mb-6">
             <h2 className={SECTION_HEADING_CLASS} style={{ color: colors.textPrimary }}>
               Popular <span style={{ color: colors.primary }}>Courses</span>
             </h2>
             <p className="text-sm sm:text-base mt-1.5" style={{ color: colors.textSecondary }}>
               Discover our most popular courses loved by thousands of students
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {popularCoursesList.map((course, idx) => (
-              <PopularCourseCard key={course._id || idx} course={course} colors={colors} />
+              <ScrollReveal
+                key={course._id || idx}
+                direction={idx % 2 === 0 ? 'left' : 'right'}
+                delay={(idx % 2) * 100}
+                className="h-full"
+              >
+                <PopularCourseCard course={course} colors={colors} />
+              </ScrollReveal>
             ))}
           </div>
         </section>
@@ -623,7 +633,7 @@ const Home = () => {
             style={CARD_SHADOW_STYLE}
           >
             {/* Mobile Phone Mockup Frame */}
-            <div className="lg:col-span-5 flex justify-center">
+            <ScrollReveal direction="left" className="lg:col-span-5 flex justify-center">
               <div className="relative w-[270px] sm:w-[300px] h-[510px] sm:h-[550px] bg-slate-900 rounded-[28px] p-3 shadow-xl border-4 border-slate-800 flex flex-col justify-between">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-5 bg-slate-900 rounded-b-xl z-30 flex items-center justify-center gap-2">
                   <div className="w-10 h-1 bg-slate-700 rounded-full" />
@@ -643,10 +653,10 @@ const Home = () => {
 
                 <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-24 h-1 bg-white/40 rounded-full z-30" />
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* App Details & Download CTA Content */}
-            <div className="lg:col-span-7 space-y-4">
+            <ScrollReveal direction="right" delay={100} className="lg:col-span-7 space-y-4">
               <div
                 className="inline-flex items-center gap-2 px-3 py-1 rounded-md"
                 style={{
@@ -749,7 +759,7 @@ const Home = () => {
                   </div>
                 </a>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -759,7 +769,7 @@ const Home = () => {
 
       {/* Latest Articles Section */}
       <section className={`${CONTAINER_CLASS} py-8 sm:py-10`}>
-        <div className="relative mb-6 text-center">
+        <ScrollReveal direction="left" className="relative mb-6 text-center">
           <div className="max-w-2xl mx-auto">
             <h2 className={SECTION_HEADING_CLASS} style={{ color: colors.textPrimary }}>
               Latest <span style={{ color: colors.primary }}>Articles & News</span>
@@ -780,11 +790,18 @@ const Home = () => {
             <span>View All Articles</span>
             <ArrowRight size={15} />
           </NavLink>
-        </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {(dynamicBlogs.length > 0 ? dynamicBlogs : blogs).slice(0, 3).map((blog, idx) => (
-            <BlogCard key={blog._id || idx} blog={blog} colors={colors} />
+            <ScrollReveal
+              key={blog._id || idx}
+              direction={idx % 2 === 0 ? 'left' : 'right'}
+              delay={(idx % 3) * 90}
+              className="h-full"
+            >
+              <BlogCard blog={blog} colors={colors} />
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -796,7 +813,7 @@ const Home = () => {
         style={{ borderColor: colors.divider }}
       >
         <div className={`${CONTAINER_CLASS} py-8 sm:py-10`}>
-          <div className="relative mb-6 text-center">
+          <ScrollReveal direction="right" className="relative mb-6 text-center">
             <div className="max-w-2xl mx-auto">
               <h2 className={SECTION_HEADING_CLASS} style={{ color: colors.textPrimary }}>
                 What Our <span style={{ color: colors.primary }}>Students Say</span>
@@ -814,15 +831,20 @@ const Home = () => {
               <Sparkles size={15} />
               <span>Write a Review</span>
             </button>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {(reviews.length > 0 ? reviews : testimonials).map((item, idx) => (
-              <div
+              <ScrollReveal
                 key={idx}
-                className="p-4 sm:p-5 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between"
-                style={CARD_SHADOW_STYLE}
+                direction={idx % 2 === 0 ? 'left' : 'right'}
+                delay={(idx % 4) * 80}
+                className="h-full"
               >
+                <div
+                  className="p-4 sm:p-5 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between h-full"
+                  style={CARD_SHADOW_STYLE}
+                >
                 <div>
                   <div className="flex items-center gap-1 mb-3">
                     {[...Array(item.rating || 5)].map((_, i) => (
@@ -872,7 +894,8 @@ const Home = () => {
                     </p>
                   </div>
                 </div>
-              </div>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

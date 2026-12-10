@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Footer from '../components/Footer';
 import PageHero from '../components/PageHero';
 import BlogCard from '../components/BlogCard';
+import ScrollReveal from '../components/ScrollReveal';
 import Lottie from 'lottie-react';
 import learnAnimation from '../animtedSVG/learn.json';
 import { useTheme } from '../context/ThemeContext';
@@ -51,7 +52,7 @@ const Blogs = () => {
 
   return (
     <div
-      className="w-full min-h-screen overflow-x-hidden relative bg-white"
+      className="w-full min-h-screen overflow-x-clip relative bg-white"
       style={{ fontFamily: "'Roboto', sans-serif" }}
     >
       {/* Hero Section */}
@@ -152,8 +153,15 @@ const Blogs = () => {
           </div>
         ) : filteredBlogs.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredBlogs.map((blog) => (
-              <BlogCard key={blog._id} blog={blog} colors={colors} />
+            {filteredBlogs.map((blog, idx) => (
+              <ScrollReveal
+                key={blog._id}
+                direction={idx % 2 === 0 ? 'left' : 'right'}
+                delay={(idx % 3) * 80}
+                className="h-full"
+              >
+                <BlogCard blog={blog} colors={colors} />
+              </ScrollReveal>
             ))}
           </div>
         ) : (

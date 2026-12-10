@@ -4,6 +4,7 @@ import Lottie from 'lottie-react';
 import Welcome from '../animtedSVG/Welcome.json';
 import { ArrowRight } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
+import ScrollReveal from './ScrollReveal';
 
 const PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=digi.coders.codersadda&pcampaignid=web_share';
@@ -49,7 +50,7 @@ const Header = () => {
         <div className="relative z-10 w-full max-w-[1480px] mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-7 lg:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
           {/* Left Column */}
-          <div className="lg:col-span-6 xl:col-span-6">
+          <ScrollReveal direction="left" duration={750} className="lg:col-span-6 xl:col-span-6">
             <div
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-5"
               style={{
@@ -177,10 +178,10 @@ const Header = () => {
                 <ArrowRight size={18} style={{ color: colors.primary }} />
               </NavLink>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column - Clean Framed Visual */}
-          <div className="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end">
+          <ScrollReveal direction="right" delay={100} duration={750} className="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end">
             <div
               className="relative w-full max-w-xl rounded-lg p-4 sm:p-6"
               style={{
@@ -193,7 +194,7 @@ const Header = () => {
                 <Lottie animationData={Welcome} loop={true} autoplay={true} className="w-full h-[240px] sm:h-[280px]" />
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
         </div>
       </div>

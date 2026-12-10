@@ -2,6 +2,7 @@ import React from 'react';
 import { useTheme } from '../context/ThemeContext';
 import PageHero from '../components/PageHero';
 import Footer from '../components/Footer';
+import ScrollReveal from '../components/ScrollReveal';
 import Lottie from 'lottie-react';
 import companyAnimation from '../animtedSVG/company.json';
 import {
@@ -207,29 +208,35 @@ const AboutUs = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {services.map((service, index) => (
-            <div
+            <ScrollReveal
               key={index}
-              className="group p-6 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between"
-              style={CARD_STYLE}
+              direction={index % 2 === 0 ? 'left' : 'right'}
+              delay={(index % 4) * 70}
+              className="h-full"
             >
-              <div>
-                <div
-                  className="w-12 h-12 rounded-lg mb-4 flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
-                  style={{
-                    backgroundColor: `${service.color}14`,
-                    color: service.color,
-                  }}
-                >
-                  {service.icon}
+              <div
+                className="group p-6 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between h-full"
+                style={CARD_STYLE}
+              >
+                <div>
+                  <div
+                    className="w-12 h-12 rounded-lg mb-4 flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
+                    style={{
+                      backgroundColor: `${service.color}14`,
+                      color: service.color,
+                    }}
+                  >
+                    {service.icon}
+                  </div>
+                  <h3 className="text-lg font-bold mb-2" style={{ color: colors.textPrimary }}>
+                    {service.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed" style={{ color: colors.textSecondary }}>
+                    {service.description}
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold mb-2" style={{ color: colors.textPrimary }}>
-                  {service.title}
-                </h3>
-                <p className="text-sm leading-relaxed" style={{ color: colors.textSecondary }}>
-                  {service.description}
-                </p>
               </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -239,7 +246,8 @@ const AboutUs = () => {
         <div className={`${CONTAINER_CLASS} py-10 sm:py-12`}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Vision Card */}
-            <div className="p-6 sm:p-8 rounded-xl flex flex-col justify-between" style={CARD_STYLE}>
+            <ScrollReveal direction="left" className="h-full">
+              <div className="p-6 sm:p-8 rounded-xl flex flex-col justify-between h-full" style={CARD_STYLE}>
               <div>
                 <div className="flex items-center gap-3.5 mb-5">
                   <div
@@ -261,10 +269,12 @@ const AboutUs = () => {
                   To make quality technical education accessible, affordable, and genuinely practical for every student. We believe tech learning should be inclusive, project-driven, and focused on job-ready capabilities rather than theory alone.
                 </p>
               </div>
-            </div>
+              </div>
+            </ScrollReveal>
 
             {/* Mission Card */}
-            <div className="p-6 sm:p-8 rounded-xl flex flex-col justify-between" style={CARD_STYLE}>
+            <ScrollReveal direction="right" delay={100} className="h-full">
+              <div className="p-6 sm:p-8 rounded-xl flex flex-col justify-between h-full" style={CARD_STYLE}>
               <div>
                 <div className="flex items-center gap-3.5 mb-5">
                   <div
@@ -296,7 +306,8 @@ const AboutUs = () => {
                   ))}
                 </ul>
               </div>
-            </div>
+              </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -304,7 +315,7 @@ const AboutUs = () => {
       {/* Training & Skill Development + Why Choose CodersAdda */}
       <section className={`${CONTAINER_CLASS} py-10 sm:py-12`}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-center">
+          <ScrollReveal direction="left" className="lg:col-span-7 flex flex-col justify-center">
             <div
               className="inline-flex items-center gap-2 px-3 py-1 rounded-md mb-3 self-start"
               style={{
@@ -341,9 +352,9 @@ const AboutUs = () => {
                 </div>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="lg:col-span-5">
+          <ScrollReveal direction="right" delay={100} className="lg:col-span-5">
             <div
               className="h-full p-7 sm:p-8 rounded-xl text-white flex flex-col justify-between border"
               style={{
@@ -377,7 +388,7 @@ const AboutUs = () => {
                 ))}
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -395,29 +406,35 @@ const AboutUs = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {coreValues.map((value, index) => (
-              <div
+              <ScrollReveal
                 key={index}
-                className="group p-6 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg h-full"
-                style={CARD_STYLE}
+                direction={index % 2 === 0 ? 'left' : 'right'}
+                delay={(index % 4) * 70}
+                className="h-full"
               >
-                <div className="flex items-center gap-3 mb-3">
-                  <div
-                    className="w-10 h-10 rounded-lg shrink-0 flex items-center justify-center"
-                    style={{
-                      backgroundColor: `${value.color}15`,
-                      color: value.color,
-                    }}
-                  >
-                    {value.icon}
+                <div
+                  className="group p-6 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg h-full"
+                  style={CARD_STYLE}
+                >
+                  <div className="flex items-center gap-3 mb-3">
+                    <div
+                      className="w-10 h-10 rounded-lg shrink-0 flex items-center justify-center"
+                      style={{
+                        backgroundColor: `${value.color}15`,
+                        color: value.color,
+                      }}
+                    >
+                      {value.icon}
+                    </div>
+                    <h3 className="text-base sm:text-lg font-bold" style={{ color: colors.textPrimary }}>
+                      {value.title}
+                    </h3>
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold" style={{ color: colors.textPrimary }}>
-                    {value.title}
-                  </h3>
+                  <p className="text-sm leading-relaxed" style={{ color: colors.textSecondary }}>
+                    {value.description}
+                  </p>
                 </div>
-                <p className="text-sm leading-relaxed" style={{ color: colors.textSecondary }}>
-                  {value.description}
-                </p>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -425,14 +442,15 @@ const AboutUs = () => {
 
       {/* Clean Bottom CTA Banner */}
       <section className={`${CONTAINER_CLASS} py-10 sm:py-12`}>
-        <div
-          className="rounded-xl p-6 sm:p-10 text-white flex flex-col lg:flex-row items-center justify-between gap-6 border"
-          style={{
-            background: 'linear-gradient(120deg, #00113f 0%, #004bfe 100%)',
-            borderColor: 'rgba(255,255,255,0.12)',
-            boxShadow: '0 14px 38px rgba(0, 17, 63, 0.16)',
-          }}
-        >
+        <ScrollReveal direction="right">
+          <div
+            className="rounded-xl p-6 sm:p-10 text-white flex flex-col lg:flex-row items-center justify-between gap-6 border"
+            style={{
+              background: 'linear-gradient(120deg, #00113f 0%, #004bfe 100%)',
+              borderColor: 'rgba(255,255,255,0.12)',
+              boxShadow: '0 14px 38px rgba(0, 17, 63, 0.16)',
+            }}
+          >
           <div className="max-w-2xl text-center lg:text-left">
             <h2 className="text-2xl sm:text-3xl font-bold mb-2">
               Grow with CodersAdda by DigiCoders
@@ -456,7 +474,8 @@ const AboutUs = () => {
               <span>Contact Us</span>
             </NavLink>
           </div>
-        </div>
+          </div>
+        </ScrollReveal>
       </section>
 
       <Footer />

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import PageHero from '../components/PageHero';
 import Footer from '../components/Footer';
+import ScrollReveal from '../components/ScrollReveal';
 import Lottie from 'lottie-react';
 import contactAnimation from '../animtedSVG/contact.json';
 import {
@@ -175,46 +176,52 @@ const ContactUs = () => {
       <section className={`${CONTAINER_CLASS} pt-8 sm:pt-10 pb-6`}>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {contactDetails.map((item, idx) => (
-            <div
+            <ScrollReveal
               key={idx}
-              className="p-5 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between"
-              style={CARD_SHADOW}
+              direction={idx % 2 === 0 ? 'left' : 'right'}
+              delay={(idx % 4) * 70}
+              className="h-full"
             >
-              <div>
-                <div
-                  className="w-11 h-11 rounded-lg flex items-center justify-center mb-4"
-                  style={{ backgroundColor: item.bgColor, color: item.color }}
-                >
-                  {item.icon}
+              <div
+                className="p-5 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between h-full"
+                style={CARD_SHADOW}
+              >
+                <div>
+                  <div
+                    className="w-11 h-11 rounded-lg flex items-center justify-center mb-4"
+                    style={{ backgroundColor: item.bgColor, color: item.color }}
+                  >
+                    {item.icon}
+                  </div>
+                  <h3
+                    className="text-xs font-bold uppercase tracking-wider mb-1.5"
+                    style={{ color: colors.textSecondary }}
+                  >
+                    {item.title}
+                  </h3>
+                  {item.details.map((detail, dIdx) =>
+                    item.href ? (
+                      <a
+                        key={dIdx}
+                        href={item.href}
+                        className="block text-sm sm:text-base font-bold leading-snug hover:text-[#004bfe] transition-colors break-words"
+                        style={{ color: colors.textPrimary }}
+                      >
+                        {detail}
+                      </a>
+                    ) : (
+                      <p
+                        key={dIdx}
+                        className="text-sm font-medium leading-relaxed break-words"
+                        style={{ color: colors.textPrimary }}
+                      >
+                        {detail}
+                      </p>
+                    )
+                  )}
                 </div>
-                <h3
-                  className="text-xs font-bold uppercase tracking-wider mb-1.5"
-                  style={{ color: colors.textSecondary }}
-                >
-                  {item.title}
-                </h3>
-                {item.details.map((detail, dIdx) =>
-                  item.href ? (
-                    <a
-                      key={dIdx}
-                      href={item.href}
-                      className="block text-sm sm:text-base font-bold leading-snug hover:text-[#004bfe] transition-colors break-words"
-                      style={{ color: colors.textPrimary }}
-                    >
-                      {detail}
-                    </a>
-                  ) : (
-                    <p
-                      key={dIdx}
-                      className="text-sm font-medium leading-relaxed break-words"
-                      style={{ color: colors.textPrimary }}
-                    >
-                      {detail}
-                    </p>
-                  )
-                )}
               </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -230,7 +237,7 @@ const ContactUs = () => {
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Left/Main Column: Support Form */}
-            <div className="lg:col-span-7 flex flex-col justify-between">
+            <ScrollReveal direction="left" className="lg:col-span-7 flex flex-col justify-between">
               <div>
                 <div className="mb-6">
                   <span
@@ -435,10 +442,10 @@ const ContactUs = () => {
                   </button>
                 </form>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Right Column: Embedded Map + Direct Support Box */}
-            <div className="lg:col-span-5 flex flex-col gap-5">
+            <ScrollReveal direction="right" delay={100} className="lg:col-span-5 flex flex-col gap-5">
               <div
                 className="rounded-xl overflow-hidden border bg-slate-100 flex-1 min-h-[340px] flex flex-col"
                 style={{ borderColor: colors.border }}
@@ -477,7 +484,7 @@ const ContactUs = () => {
                   <ExternalLink size={13} />
                 </a>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

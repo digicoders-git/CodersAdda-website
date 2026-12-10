@@ -1,6 +1,7 @@
 import React, { memo, useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { Code2, Cpu, Layers, Server } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 
 const renderCategoryThemeIcon = (title = '') => {
   const t = title.toLowerCase();
@@ -109,11 +110,11 @@ const CategoriesSection = ({ categories = [] }) => {
 
   return (
     <section
-      className="w-full bg-slate-50/70 border-y"
+      className="w-full bg-slate-50/70 border-y overflow-x-clip"
       style={{ borderColor: colors.divider, fontFamily: "'Roboto', sans-serif" }}
     >
       <div className="w-full max-w-[1480px] mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
-        <div className="text-center max-w-2xl mx-auto mb-6">
+        <ScrollReveal direction="left" className="text-center max-w-2xl mx-auto mb-6">
           <div
             className="inline-flex items-center gap-2 px-3 py-1 rounded-md mb-2.5"
             style={{
@@ -135,11 +136,18 @@ const CategoriesSection = ({ categories = [] }) => {
           <p className="text-sm sm:text-base mt-1.5" style={{ color: colors.textSecondary }}>
             Browse through our comprehensive collection of tech categories
           </p>
-        </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {categories.map((cat, idx) => (
-            <CategoryCard key={cat._id || idx} cat={cat} colors={colors} />
+            <ScrollReveal
+              key={cat._id || idx}
+              direction={idx % 2 === 0 ? 'left' : 'right'}
+              delay={(idx % 3) * 80}
+              className="h-full"
+            >
+              <CategoryCard cat={cat} colors={colors} />
+            </ScrollReveal>
           ))}
         </div>
       </div>

@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { ArrowRight, BookOpen, Briefcase, CheckCircle, Sparkles } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 
 const PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=digi.coders.codersadda&pcampaignid=web_share';
@@ -11,10 +12,10 @@ const SubscriptionPlansSection = ({ subscriptions = [] }) => {
 
   return (
     <section
-      className="w-full max-w-[1480px] mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10"
+      className="w-full max-w-[1480px] mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10 overflow-x-clip"
       style={{ fontFamily: "'Roboto', sans-serif" }}
     >
-      <div className="text-center max-w-2xl mx-auto mb-6">
+      <ScrollReveal direction="right" className="text-center max-w-2xl mx-auto mb-6">
         <div
           className="inline-flex items-center gap-2 px-3 py-1 rounded-md mb-2.5"
           style={{
@@ -37,7 +38,7 @@ const SubscriptionPlansSection = ({ subscriptions = [] }) => {
           Choose a subscription plan that fits your career goals and unlock unlimited access to tech
           learning
         </p>
-      </div>
+      </ScrollReveal>
 
       <div
         className={`grid grid-cols-1 sm:grid-cols-2 ${
@@ -55,19 +56,24 @@ const SubscriptionPlansSection = ({ subscriptions = [] }) => {
             includedCourses.length > 1 || (idx === 1 && subscriptions.length >= 3);
 
           return (
-            <div
+            <ScrollReveal
               key={plan._id || idx}
-              className="p-5 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between relative h-full overflow-hidden"
-              style={{
-                backgroundColor: colors.white,
-                border: isPopularPlan
-                  ? `1.5px solid ${colors.primary}`
-                  : `1px solid ${colors.border}`,
-                boxShadow: isPopularPlan
-                  ? '0 10px 30px rgba(0, 75, 254, 0.10)'
-                  : '0 6px 22px rgba(0, 17, 63, 0.06)',
-              }}
+              direction={idx % 2 === 0 ? 'left' : 'right'}
+              delay={(idx % 4) * 80}
+              className="h-full"
             >
+              <div
+                className="p-5 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between relative h-full overflow-hidden"
+                style={{
+                  backgroundColor: colors.white,
+                  border: isPopularPlan
+                    ? `1.5px solid ${colors.primary}`
+                    : `1px solid ${colors.border}`,
+                  boxShadow: isPopularPlan
+                    ? '0 10px 30px rgba(0, 75, 254, 0.10)'
+                    : '0 6px 22px rgba(0, 17, 63, 0.06)',
+                }}
+              >
               {/* Top Accent Strip */}
               <div
                 className="absolute top-0 left-0 right-0 h-1"
@@ -221,7 +227,8 @@ const SubscriptionPlansSection = ({ subscriptions = [] }) => {
                 <span>Get Started On App</span>
                 <ArrowRight size={14} />
               </a>
-            </div>
+              </div>
+            </ScrollReveal>
           );
         })}
       </div>

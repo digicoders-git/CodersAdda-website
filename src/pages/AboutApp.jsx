@@ -3,6 +3,7 @@ import { useTheme } from '../context/ThemeContext';
 import Footer from '../components/Footer';
 import PageHero from '../components/PageHero';
 import SubscriptionPlansSection from '../components/SubscriptionPlansSection';
+import ScrollReveal from '../components/ScrollReveal';
 import advertiseVideo from '../assets/advertise-video.mp4';
 import {
   Smartphone,
@@ -375,7 +376,7 @@ const AboutApp = () => {
 
       {/* Who Can Use CodersAdda App */}
       <section className={`${CONTAINER_CLASS} py-10 sm:py-12`}>
-        <div className="text-center max-w-2xl mx-auto mb-8">
+        <ScrollReveal direction="left" className="text-center max-w-2xl mx-auto mb-8">
           <div
             className="inline-flex items-center gap-2 px-3 py-1 rounded-md mb-2.5"
             style={{
@@ -394,11 +395,18 @@ const AboutApp = () => {
           <p className="text-sm sm:text-base mt-2" style={{ color: colors.textSecondary }}>
             Designed for everyone from college beginners to working engineers preparing for their next role
           </p>
-        </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
           {targetUsers.map((user, index) => (
-            <TargetUserCard key={index} user={user} colors={colors} />
+            <ScrollReveal
+              key={index}
+              direction={index % 2 === 0 ? 'left' : 'right'}
+              delay={(index % 5) * 70}
+              className="h-full"
+            >
+              <TargetUserCard user={user} colors={colors} />
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -406,7 +414,7 @@ const AboutApp = () => {
       {/* Comprehensive Learning Features */}
       <section className="w-full bg-slate-50/70 border-y" style={{ borderColor: colors.divider }}>
         <div className={`${CONTAINER_CLASS} py-10 sm:py-12`}>
-          <div className="text-center max-w-2xl mx-auto mb-8">
+          <ScrollReveal direction="right" className="text-center max-w-2xl mx-auto mb-8">
             <div
               className="inline-flex items-center gap-2 px-3 py-1 rounded-md mb-2.5"
               style={{
@@ -425,11 +433,18 @@ const AboutApp = () => {
             <p className="text-sm sm:text-base mt-2" style={{ color: colors.textSecondary }}>
               Everything you need for structured tech upskilling in one lightweight mobile app
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {features.map((feature, index) => (
-              <FeatureCard key={index} feature={feature} colors={colors} />
+              <ScrollReveal
+                key={index}
+                direction={index % 2 === 0 ? 'left' : 'right'}
+                delay={(index % 2) * 90}
+                className="h-full"
+              >
+                <FeatureCard feature={feature} colors={colors} />
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -459,7 +474,14 @@ const AboutApp = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-8">
             {whyChooseUs.map((item, index) => (
-              <WhyChooseUsCard key={index} item={item} colors={colors} />
+              <ScrollReveal
+                key={index}
+                direction={index % 2 === 0 ? 'left' : 'right'}
+                delay={(index % 4) * 70}
+                className="h-full"
+              >
+                <WhyChooseUsCard item={item} colors={colors} />
+              </ScrollReveal>
             ))}
           </div>
 
@@ -490,21 +512,26 @@ const AboutApp = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               {dashboardHighlights.map((card, i) => (
-                <div
+                <ScrollReveal
                   key={i}
-                  className="p-4 rounded-lg border bg-slate-50/70"
-                  style={{ borderColor: colors.divider }}
+                  direction={i % 2 === 0 ? 'left' : 'right'}
+                  delay={i * 80}
                 >
-                  <div className="flex items-center gap-2 mb-2" style={{ color: colors.primary }}>
-                    {card.icon}
-                    <h4 className="text-base font-bold" style={{ color: colors.textPrimary }}>
-                      {card.title}
-                    </h4>
+                  <div
+                    className="p-4 rounded-lg border bg-slate-50/70 h-full"
+                    style={{ borderColor: colors.divider }}
+                  >
+                    <div className="flex items-center gap-2 mb-2" style={{ color: colors.primary }}>
+                      {card.icon}
+                      <h4 className="text-base font-bold" style={{ color: colors.textPrimary }}>
+                        {card.title}
+                      </h4>
+                    </div>
+                    <p className="text-sm leading-relaxed" style={{ color: colors.textSecondary }}>
+                      {card.desc}
+                    </p>
                   </div>
-                  <p className="text-sm leading-relaxed" style={{ color: colors.textSecondary }}>
-                    {card.desc}
-                  </p>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -513,14 +540,15 @@ const AboutApp = () => {
 
       {/* Clean Play Store CTA Banner */}
       <section className={`${CONTAINER_CLASS} pb-14`}>
-        <div
-          className="rounded-xl p-6 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 border"
-          style={{
-            background: 'linear-gradient(120deg, #00113f 0%, #004bfe 100%)',
-            borderColor: 'rgba(255,255,255,0.12)',
-            boxShadow: '0 14px 38px rgba(0, 17, 63, 0.16)',
-          }}
-        >
+        <ScrollReveal direction="left">
+          <div
+            className="rounded-xl p-6 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 border"
+            style={{
+              background: 'linear-gradient(120deg, #00113f 0%, #004bfe 100%)',
+              borderColor: 'rgba(255,255,255,0.12)',
+              boxShadow: '0 14px 38px rgba(0, 17, 63, 0.16)',
+            }}
+          >
           <div className="max-w-xl text-center md:text-left">
             <span className="inline-block px-3 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-white/15 text-blue-100 mb-3">
               ANDROID APP AVAILABLE
@@ -555,7 +583,8 @@ const AboutApp = () => {
               <span className="text-base font-bold tracking-wide text-[#00113f]">Google Play</span>
             </div>
           </a>
-        </div>
+          </div>
+        </ScrollReveal>
       </section>
 
       <Footer />

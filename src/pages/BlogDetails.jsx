@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, NavLink } from 'react-router-dom';
 import Footer from '../components/Footer';
+import ScrollReveal from '../components/ScrollReveal';
 import { useTheme } from '../context/ThemeContext';
 import { fetchBlogById, fetchBlogs, createSupportTicket } from '../apis/websiteApi';
 import { normalizeMediaUrl, getLocalUploadFallback } from '../utils/courseCategoryHelpers';
@@ -376,13 +377,14 @@ const BlogDetails = () => {
           {/* Left Column: Article Content, Share, Tags & Dynamic FAQs */}
           <div className="lg:col-span-8 space-y-6">
             {/* Article Intro + Meta Bar Card */}
-            <div
-              className="bg-white rounded-xl border p-5 sm:p-8"
-              style={{
-                borderColor: colors.border,
-                boxShadow: '0 8px 26px rgba(0, 17, 63, 0.06)',
-              }}
-            >
+            <ScrollReveal direction="left">
+              <div
+                className="bg-white rounded-xl border p-5 sm:p-8"
+                style={{
+                  borderColor: colors.border,
+                  boxShadow: '0 8px 26px rgba(0, 17, 63, 0.06)',
+                }}
+              >
               <h2
                 className="text-2xl sm:text-3xl font-bold leading-snug mb-4"
                 style={{ color: colors.primary }}
@@ -614,17 +616,19 @@ const BlogDetails = () => {
                   </button>
                 </div>
               </div>
-            </div>
+              </div>
+            </ScrollReveal>
 
             {/* Dynamic Frequently Asked Questions Section */}
             {faqsList.length > 0 && (
-              <div
-                className="bg-white rounded-xl border p-5 sm:p-8"
-                style={{
-                  borderColor: colors.border,
-                  boxShadow: '0 8px 26px rgba(0, 17, 63, 0.06)',
-                }}
-              >
+              <ScrollReveal direction="left" delay={80}>
+                <div
+                  className="bg-white rounded-xl border p-5 sm:p-8"
+                  style={{
+                    borderColor: colors.border,
+                    boxShadow: '0 8px 26px rgba(0, 17, 63, 0.06)',
+                  }}
+                >
                 <div className="mb-5">
                   <h3
                     className="text-xl sm:text-2xl font-bold"
@@ -677,7 +681,8 @@ const BlogDetails = () => {
                     );
                   })}
                 </div>
-              </div>
+                </div>
+              </ScrollReveal>
             )}
           </div>
 
@@ -685,13 +690,14 @@ const BlogDetails = () => {
           <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-6.5rem)] lg:overflow-y-auto blog-sidebar-scroll">
             {/* 1. Table of Contents */}
             {headings.length > 0 && (
-              <div
-                className="bg-white rounded-xl border p-5"
-                style={{
-                  borderColor: colors.border,
-                  boxShadow: '0 8px 26px rgba(0, 17, 63, 0.06)',
-                }}
-              >
+              <ScrollReveal direction="right">
+                <div
+                  className="bg-white rounded-xl border p-5"
+                  style={{
+                    borderColor: colors.border,
+                    boxShadow: '0 8px 26px rgba(0, 17, 63, 0.06)',
+                  }}
+                >
                 <div className="mb-3">
                   <div className="flex items-center gap-2">
                     <ListChecks size={18} style={{ color: colors.primary }} />
@@ -726,17 +732,19 @@ const BlogDetails = () => {
                     </li>
                   ))}
                 </ul>
-              </div>
+                </div>
+              </ScrollReveal>
             )}
 
             {/* 2. Quick Inquiry Card */}
-            <div
-              className="bg-white rounded-xl border p-5"
-              style={{
-                borderColor: `${colors.primary}40`,
-                boxShadow: '0 8px 26px rgba(0, 17, 63, 0.06)',
-              }}
-            >
+            <ScrollReveal direction="right" delay={80}>
+              <div
+                className="bg-white rounded-xl border p-5"
+                style={{
+                  borderColor: `${colors.primary}40`,
+                  boxShadow: '0 8px 26px rgba(0, 17, 63, 0.06)',
+                }}
+              >
               <div className="mb-4">
                 <h3 className="text-lg font-bold" style={{ color: colors.textPrimary }}>
                   Quick Course Inquiry
@@ -815,17 +823,19 @@ const BlogDetails = () => {
                   <span>{inquiryLoading ? 'Submitting...' : 'Submit Inquiry'}</span>
                 </button>
               </form>
-            </div>
+              </div>
+            </ScrollReveal>
 
             {/* 3. Recent Posts */}
             {recentPosts.length > 0 && (
-              <div
-                className="bg-white rounded-xl border p-5"
-                style={{
-                  borderColor: colors.border,
-                  boxShadow: '0 8px 26px rgba(0, 17, 63, 0.06)',
-                }}
-              >
+              <ScrollReveal direction="right" delay={120}>
+                <div
+                  className="bg-white rounded-xl border p-5"
+                  style={{
+                    borderColor: colors.border,
+                    boxShadow: '0 8px 26px rgba(0, 17, 63, 0.06)',
+                  }}
+                >
                 <div className="mb-4">
                   <h3 className="text-lg font-bold" style={{ color: colors.textPrimary }}>
                     Recent Posts
@@ -882,18 +892,20 @@ const BlogDetails = () => {
                     );
                   })}
                 </div>
-              </div>
+                </div>
+              </ScrollReveal>
             )}
 
             {/* 4. Need Training? Contact Box */}
-            <div
-              className="rounded-xl p-6 text-white border"
-              style={{
-                background: 'linear-gradient(145deg, #00113f 0%, #004bfe 100%)',
-                borderColor: 'rgba(255,255,255,0.12)',
-                boxShadow: '0 14px 36px rgba(0, 17, 63, 0.22)',
-              }}
-            >
+            <ScrollReveal direction="right" delay={160}>
+              <div
+                className="rounded-xl p-6 text-white border"
+                style={{
+                  background: 'linear-gradient(145deg, #00113f 0%, #004bfe 100%)',
+                  borderColor: 'rgba(255,255,255,0.12)',
+                  boxShadow: '0 14px 36px rgba(0, 17, 63, 0.22)',
+                }}
+              >
               <h3 className="text-xl font-bold mb-1.5">Need Training?</h3>
               <p className="text-xs text-blue-100 leading-relaxed mb-4">
                 Start your professional journey with CodersAdda by DigiCoders Technologies today.
@@ -937,7 +949,8 @@ const BlogDetails = () => {
                   <span>Get App &amp; Register</span>
                 </a>
               </div>
-            </div>
+              </div>
+            </ScrollReveal>
           </aside>
           </div>
         </div>
