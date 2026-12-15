@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState, useEffect, useMemo, memo } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useTheme } from '../context/ThemeContext';
 import { Menu, X, Download, ChevronRight } from 'lucide-react';
 
@@ -49,8 +52,8 @@ const NavItem = memo(({ link, colors, isActive }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <NavLink
-      to={link.path}
+    <Link
+      href={link.path}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className="relative py-2 px-1 text-[15px] whitespace-nowrap transition-colors duration-200 flex items-center justify-center"
@@ -66,13 +69,13 @@ const NavItem = memo(({ link, colors, isActive }) => {
         }`}
         style={{ backgroundColor: colors.primary }}
       />
-    </NavLink>
+    </Link>
   );
 });
 
 const MobileNavItem = memo(({ link, colors, isActive, toggleMenu }) => (
-  <NavLink
-    to={link.path}
+  <Link
+    href={link.path}
     onClick={toggleMenu}
     className="group flex items-center justify-between py-3 px-3 rounded-lg transition-colors duration-200 hover:bg-slate-50 active:scale-[0.99]"
     style={{
@@ -96,17 +99,17 @@ const MobileNavItem = memo(({ link, colors, isActive, toggleMenu }) => (
         />
       )}
     </span>
-  </NavLink>
+  </Link>
 ));
 
 const Navbar = () => {
   const { colors } = useTheme();
-  const location = useLocation();
+  const pathname = usePathname() || '/';
   const [openMenuPath, setOpenMenuPath] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [ctaHovered, setCtaHovered] = useState(false);
 
-  const isMenuOpen = openMenuPath === location.pathname;
+  const isMenuOpen = openMenuPath === pathname;
 
   const navLinks = useMemo(
     () => [
@@ -143,7 +146,7 @@ const Navbar = () => {
   }, [isMenuOpen]);
 
   const toggleMenu = () => {
-    setOpenMenuPath((prev) => (prev === location.pathname ? null : location.pathname));
+    setOpenMenuPath((prev) => (prev === pathname ? null : pathname));
   };
 
   return (
@@ -163,13 +166,13 @@ const Navbar = () => {
         <div className="w-full max-w-[1480px] mx-auto h-full px-4 sm:px-8 lg:px-12">
           <div className="flex justify-between items-center h-full gap-6">
             {/* Brand Logo */}
-            <NavLink to="/" className="flex items-center shrink-0 cursor-pointer">
+            <Link href="/" className="flex items-center shrink-0 cursor-pointer">
               <img
                 src="/mainLogo.png"
                 alt="CodersAdda Logo"
                 className="h-12 sm:h-14 lg:h-16 w-auto object-contain scale-[1.15] origin-left"
               />
-            </NavLink>
+            </Link>
 
             {/* Desktop Nav Links */}
             <ul className="hidden lg:flex items-center gap-6 xl:gap-8 m-0 p-0 list-none">
@@ -178,7 +181,7 @@ const Navbar = () => {
                   <NavItem
                     link={link}
                     colors={colors}
-                    isActive={location.pathname === link.path}
+                    isActive={pathname === link.path}
                   />
                 </li>
               ))}
@@ -257,13 +260,13 @@ const Navbar = () => {
             borderColor: colors.border,
           }}
         >
-          <NavLink to="/" onClick={toggleMenu} className="flex items-center cursor-pointer">
+          <Link href="/" onClick={toggleMenu} className="flex items-center cursor-pointer">
             <img
               src="/mainLogo.png"
               alt="CodersAdda Logo"
               className="h-12 w-auto object-contain scale-110 origin-left"
             />
-          </NavLink>
+          </Link>
           <button
             type="button"
             onClick={toggleMenu}
@@ -293,7 +296,7 @@ const Navbar = () => {
                   <MobileNavItem
                     link={link}
                     colors={colors}
-                    isActive={location.pathname === link.path}
+                    isActive={pathname === link.path}
                     toggleMenu={toggleMenu}
                   />
                 </li>
@@ -301,8 +304,8 @@ const Navbar = () => {
             </ul>
 
             <div className="mt-6 space-y-3 pt-6 border-t" style={{ borderColor: colors.divider }}>
-              <NavLink
-                to="/download"
+              <Link
+                href="/download"
                 onClick={toggleMenu}
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm transition-all duration-200 active:scale-[0.98]"
                 style={{
@@ -313,7 +316,7 @@ const Navbar = () => {
               >
                 <Download size={18} />
                 Download App
-              </NavLink>
+              </Link>
 
               <a
                 href={PLAY_STORE_URL}

@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect, useMemo, memo } from 'react';
 import {
   Facebook,
@@ -13,15 +15,15 @@ import {
   ArrowUp,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import { NavLink } from 'react-router-dom';
+import Link from 'next/link';
 
 const PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=digi.coders.codersadda&pcampaignid=web_share';
 
 const FooterLink = memo(({ link, colors }) => (
   <li>
-    <NavLink
-      to={link.path}
+    <Link
+      href={link.path}
       className="group inline-flex items-center gap-1.5 text-sm font-medium transition-all duration-200 py-1.5 hover:text-[#004bfe]"
       style={{
         color: colors.textSecondary,
@@ -36,7 +38,7 @@ const FooterLink = memo(({ link, colors }) => (
       <span className="-ml-4 group-hover:ml-0 transition-all duration-200">
         {link.title}
       </span>
-    </NavLink>
+    </Link>
   </li>
 ));
 FooterLink.displayName = 'FooterLink';
@@ -139,15 +141,15 @@ const Footer = () => {
     () => [
       {
         icon: <Phone size={15} />,
-        text: '+91 6393430756',
+        text: '+91 9198483820',
         label: 'Call Us',
-        href: 'tel:+916393430756',
+        href: 'tel:+919198483820',
       },
       {
         icon: <Mail size={15} />,
-        text: 'digicoderstech@gmail.com',
+        text: 'info@codersadda.com',
         label: 'Email Us',
-        href: 'mailto:digicoderstech@gmail.com',
+        href: 'mailto:info@codersadda.com',
       },
       {
         icon: <MapPin size={15} />,
@@ -188,13 +190,13 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-4">
-            <NavLink to="/" className="inline-block">
+            <Link href="/" className="inline-block">
               <img
                 src="/mainLogo.png"
                 alt="CodersAdda Logo"
                 className="h-12 sm:h-14 w-auto object-contain"
               />
-            </NavLink>
+            </Link>
 
             <p className="text-sm leading-relaxed max-w-sm" style={{ color: colors.textSecondary }}>
               Empowering 50,000+ learners with practical coding courses, interactive assessments, e-books, and verified career opportunities.

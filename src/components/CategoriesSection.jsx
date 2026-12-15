@@ -1,3 +1,5 @@
+'use client';
+
 import React, { memo, useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { Code2, Cpu, Layers, Server } from 'lucide-react';

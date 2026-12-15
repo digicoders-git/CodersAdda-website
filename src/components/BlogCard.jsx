@@ -1,18 +1,21 @@
+'use client';
+
 import React, { memo } from 'react';
-import { NavLink } from 'react-router-dom';
+import Link from 'next/link';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
 import blogCoding from '../assets/blog_coding.png';
-import { normalizeMediaUrl, getLocalUploadFallback } from '../utils/courseCategoryHelpers';
+import { normalizeMediaUrl, getLocalUploadFallback, resolveAssetSrc } from '../utils/courseCategoryHelpers';
 
 /**
  * Shared modern article card for Blogs and Home pages.
  * Supports both raw API blog objects and pre-formatted fallback blog items.
  */
 const BlogCard = memo(({ blog, colors }) => {
+  const defaultBlogImg = resolveAssetSrc(blogCoding);
   const imageSrc =
-    blog.img ||
+    resolveAssetSrc(blog.img) ||
     normalizeMediaUrl(blog.image?.url || blog.image?.localUrl) ||
-    blogCoding;
+    defaultBlogImg;
 
   const formattedDate =
     blog.date ||
@@ -38,8 +41,8 @@ const BlogCard = memo(({ blog, colors }) => {
   const blogTarget = blog.slug || blog._id;
 
   return (
-    <NavLink
-      to={blogTarget ? `/blog/${blogTarget}` : '/blogs'}
+    <Link
+      href={blogTarget ? `/blog/${blogTarget}` : '/blogs'}
       className="group h-full flex flex-col justify-between bg-white rounded-none overflow-hidden border transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(0,17,63,0.16)] cursor-pointer"
       style={{
         borderRadius: 0,
@@ -58,8 +61,8 @@ const BlogCard = memo(({ blog, colors }) => {
             src={imageSrc}
             alt={blog.title || 'Blog Article'}
             onError={(e) => {
-              const nextSrc = getLocalUploadFallback(e.target.currentSrc, blogCoding);
-              if (nextSrc === blogCoding) {
+              const nextSrc = getLocalUploadFallback(e.target.currentSrc, defaultBlogImg);
+              if (nextSrc === defaultBlogImg) {
                 e.target.onerror = null;
               }
               e.target.src = nextSrc;
@@ -154,7 +157,7 @@ const BlogCard = memo(({ blog, colors }) => {
           </span>
         </div>
       </div>
-    </NavLink>
+    </Link>
   );
 });
 

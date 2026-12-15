@@ -1,3 +1,5 @@
+'use client';
+
 import React, { memo } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { ArrowRight, BookOpen, Briefcase, CheckCircle, Sparkles } from 'lucide-react';

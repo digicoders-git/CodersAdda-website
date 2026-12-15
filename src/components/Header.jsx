@@ -1,9 +1,11 @@
+'use client';
+
 import React, { memo, useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
-import Lottie from 'lottie-react';
+import Lottie from './LottiePlayer';
 import Welcome from '../animtedSVG/Welcome.json';
 import { ArrowRight } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import Link from 'next/link';
 import ScrollReveal from './ScrollReveal';
 
 const PLAY_STORE_URL =
@@ -165,8 +167,8 @@ const Header = () => {
                 </div>
               </a>
 
-              <NavLink
-                to="/about-app"
+              <Link
+                href="/about-app"
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg font-semibold text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5"
                 style={{
                   backgroundColor: colors.bgAccent,
@@ -176,7 +178,7 @@ const Header = () => {
               >
                 <span>Explore App Features</span>
                 <ArrowRight size={18} style={{ color: colors.primary }} />
-              </NavLink>
+              </Link>
             </div>
           </ScrollReveal>
 

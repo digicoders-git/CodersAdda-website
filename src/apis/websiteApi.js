@@ -1,4 +1,4 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3900";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3900";
 
 export const fetchCourses = async () => {
   try {
@@ -100,7 +100,7 @@ export const fetchSliders = async () => {
 
 export const fetchBlogs = async () => {
   try {
-    const res = await fetch(`${API_BASE_URL}/blog/get?targetPlatform=website&isActive=true&limit=100`);
+    const res = await fetch(`${API_BASE_URL}/blog/get?targetPlatform=website&isActive=true&limit=100`, { cache: 'no-store' });
     const data = await res.json();
     if (data.success && Array.isArray(data.data)) {
       return data.data;
@@ -114,7 +114,7 @@ export const fetchBlogs = async () => {
 
 export const fetchBlogById = async (id) => {
   try {
-    const res = await fetch(`${API_BASE_URL}/blog/get/${id}`);
+    const res = await fetch(`${API_BASE_URL}/blog/get/${id}`, { cache: 'no-store' });
     const data = await res.json();
     if (data.success) {
       return data.blog || data.data;

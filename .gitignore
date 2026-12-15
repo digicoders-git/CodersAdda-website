@@ -17,6 +17,8 @@ node_modules/
 *.local
 
 # Build outputs
+.next/
+out/
 dist/
 dist-ssr/
 build/

@@ -9,8 +9,19 @@ import flutter from '../assets/flutter.png';
 import unity from '../assets/unity.png';
 import unreal from '../assets/unreal.png';
 
+export const resolveAssetSrc = (asset) => {
+  if (!asset) return '';
+  if (typeof asset === 'string') return asset;
+  if (typeof asset === 'object' && typeof asset.src === 'string') return asset.src;
+  return '';
+};
+
 export const normalizeMediaUrl = (rawUrl) => {
-  if (!rawUrl || typeof rawUrl !== 'string') return '';
+  if (!rawUrl) return '';
+  if (typeof rawUrl === 'object' && typeof rawUrl.src === 'string') {
+    return rawUrl.src;
+  }
+  if (typeof rawUrl !== 'string') return '';
   const trimmed = rawUrl.trim();
   if (!trimmed) return '';
   if (trimmed.includes('coders-adda-backend.onrender.com/uploads/')) {
@@ -24,10 +35,11 @@ export const normalizeMediaUrl = (rawUrl) => {
 
 /**
  * If a local backend saved uploads with production BASE_URL while testing locally,
- * swap https://api.codersadda.com/uploads/ to VITE_API_BASE_URL/uploads/ once on image error.
+ * swap https://api.codersadda.com/uploads/ to NEXT_PUBLIC_API_BASE_URL/uploads/ once on image error.
  */
 export const getLocalUploadFallback = (failedSrc, placeholderSrc) => {
-  const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+  const apiBase = (process.env.NEXT_PUBLIC_API_BASE_URL || '').replace(/\/$/, '');
+  const resolvedPlaceholder = resolveAssetSrc(placeholderSrc);
   if (
     apiBase &&
     apiBase.includes('localhost') &&
@@ -36,24 +48,24 @@ export const getLocalUploadFallback = (failedSrc, placeholderSrc) => {
   ) {
     return failedSrc.replace('https://api.codersadda.com/uploads/', `${apiBase}/uploads/`);
   }
-  return placeholderSrc;
+  return resolvedPlaceholder;
 };
 
 export const getCategoryIcon = (title = '', backendIcon) => {
   const normalized = normalizeMediaUrl(backendIcon);
   if (normalized) return normalized;
   const lowerTitle = title.toLowerCase();
-  if (lowerTitle.includes('python')) return python;
-  if (lowerTitle.includes('php')) return php;
-  if (lowerTitle.includes('wordpress') || lowerTitle.includes('worldpress')) return wordpress;
-  if (lowerTitle.includes('java') && !lowerTitle.includes('javascript')) return java;
-  if (lowerTitle.includes('javascript') || lowerTitle.includes('js')) return javascript;
-  if (lowerTitle.includes('mern') || lowerTitle.includes('react') || lowerTitle.includes('node')) return mern;
-  if (lowerTitle.includes('dot net') || lowerTitle.includes('.net') || lowerTitle.includes('dotnet')) return dotnet;
-  if (lowerTitle.includes('flutter')) return flutter;
-  if (lowerTitle.includes('unity')) return unity;
-  if (lowerTitle.includes('unreal')) return unreal;
-  return python;
+  if (lowerTitle.includes('python')) return resolveAssetSrc(python);
+  if (lowerTitle.includes('php')) return resolveAssetSrc(php);
+  if (lowerTitle.includes('wordpress') || lowerTitle.includes('worldpress')) return resolveAssetSrc(wordpress);
+  if (lowerTitle.includes('java') && !lowerTitle.includes('javascript')) return resolveAssetSrc(java);
+  if (lowerTitle.includes('javascript') || lowerTitle.includes('js')) return resolveAssetSrc(javascript);
+  if (lowerTitle.includes('mern') || lowerTitle.includes('react') || lowerTitle.includes('node')) return resolveAssetSrc(mern);
+  if (lowerTitle.includes('dot net') || lowerTitle.includes('.net') || lowerTitle.includes('dotnet')) return resolveAssetSrc(dotnet);
+  if (lowerTitle.includes('flutter')) return resolveAssetSrc(flutter);
+  if (lowerTitle.includes('unity')) return resolveAssetSrc(unity);
+  if (lowerTitle.includes('unreal')) return resolveAssetSrc(unreal);
+  return resolveAssetSrc(python);
 };
 
 export const formatCategoriesWithCounts = (apiCats = [], apiCourses = []) => {
