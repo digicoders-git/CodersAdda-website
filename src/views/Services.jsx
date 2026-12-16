@@ -6,6 +6,7 @@ import PageHero from '../components/PageHero';
 import CategoriesSection from '../components/CategoriesSection';
 import SubscriptionPlansSection from '../components/SubscriptionPlansSection';
 import ScrollReveal from '../components/ScrollReveal';
+import PhoneVideoShowcase from '../components/PhoneVideoShowcase';
 import {
   formatCategoriesWithCounts,
   getLocalUploadFallback,
@@ -458,22 +459,7 @@ const Services = () => {
 
             {/* Right Phone Mockup */}
             <ScrollReveal direction="right" delay={100} className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-[240px] h-[440px] bg-slate-900 rounded-[28px] p-3 shadow-xl border-4 border-slate-800 flex flex-col overflow-hidden">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-4 bg-slate-900 rounded-b-xl z-30 flex items-center justify-center gap-1.5">
-                  <div className="w-8 h-0.5 bg-slate-700 rounded-full" />
-                  <div className="w-1.5 h-1.5 bg-slate-800 rounded-full border border-slate-700" />
-                </div>
-                <div className="w-full h-full bg-black rounded-[20px] overflow-hidden relative z-10 border border-slate-800/80">
-                  <video
-                    src="/videos/advertise-video.mp4"
-                    className="w-full h-full object-cover"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                  />
-                </div>
-              </div>
+              <PhoneVideoShowcase sizeClass="w-[225px] sm:w-[245px]" />
             </ScrollReveal>
           </div>
         </div>

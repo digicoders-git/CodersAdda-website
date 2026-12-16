@@ -11,6 +11,7 @@ import CategoriesSection from '../components/CategoriesSection';
 import SubscriptionPlansSection from '../components/SubscriptionPlansSection';
 import BlogCard from '../components/BlogCard';
 import ScrollReveal from '../components/ScrollReveal';
+import PhoneVideoShowcase from '../components/PhoneVideoShowcase';
 import { formatCategoriesWithCounts, normalizeMediaUrl, resolveAssetSrc } from '../utils/courseCategoryHelpers';
 import { useTheme } from '../context/ThemeContext';
 import {
@@ -118,7 +119,6 @@ const getCourseRating = (reviewsList) => {
 };
 
 const CourseCard = memo(({ course, colors }) => {
-  const router = useRouter();
   const [thumbError, setThumbError] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
 
@@ -130,29 +130,19 @@ const CourseCard = memo(({ course, colors }) => {
   const hasAvatar = Boolean(course.authorImg) && !avatarError;
   const isFree = course.priceType === 'free' || Number(course.price) === 0;
 
-  const handleCourseClick = () => {
-    try {
-      sessionStorage.setItem('selectedCourse', JSON.stringify(course));
-    } catch {
-      // Ignore storage write errors
-    }
-    router.push(course._id ? `/category-details/${course._id}` : '/cat-details');
-  };
-
   return (
     <div
-      onClick={handleCourseClick}
-      className="group relative w-full h-full rounded-lg overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col cursor-pointer"
+      className="group relative w-full h-full rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col"
       style={CARD_SHADOW_STYLE}
     >
-      {/* Uniform Top Thumbnail Header */}
-      <div className="relative h-40 w-full shrink-0 overflow-hidden bg-slate-100">
+      {/* Top 16:9 Uncropped Course Banner (No Overlay Badges Blocking Image) */}
+      <div className="relative w-full aspect-video shrink-0 overflow-hidden bg-slate-100">
         {hasThumb ? (
           <img
             src={course.icon}
             alt={course.title}
             onError={() => setThumbError(true)}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
             loading="lazy"
           />
         ) : (
@@ -170,35 +160,36 @@ const CourseCard = memo(({ course, colors }) => {
             </span>
           </div>
         )}
-
-        {/* Top-Right Price / Badge */}
-        <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-          {isPopular && (
-            <span
-              className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider text-white shadow-sm"
-              style={{ backgroundColor: colors.accentOrange }}
-            >
-              {course.level}
-            </span>
-          )}
-          <span
-            className="px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wide text-white shadow-sm"
-            style={{ backgroundColor: isFree ? colors.accentGreen : colors.secondary }}
-          >
-            {isFree ? 'FREE' : `₹${course.price}`}
-          </span>
-        </div>
       </div>
 
       {/* Equal-Height Body */}
       <div className="p-4 flex-1 flex flex-col justify-between gap-3">
         <div>
-          <span
-            className="text-[11px] font-bold tracking-wider uppercase mb-1 block truncate"
-            style={{ color: colors.primary }}
-          >
-            {course.category}
-          </span>
+          {/* Category + Price / Status Pills cleanly below image */}
+          <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
+            <span
+              className="text-[11px] font-bold tracking-wider uppercase truncate max-w-[60%]"
+              style={{ color: colors.primary }}
+            >
+              {course.category}
+            </span>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {isPopular && (
+                <span
+                  className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider text-white"
+                  style={{ backgroundColor: colors.accentOrange }}
+                >
+                  {course.level}
+                </span>
+              )}
+              <span
+                className="px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wide text-white"
+                style={{ backgroundColor: isFree ? colors.accentGreen : colors.secondary }}
+              >
+                {isFree ? 'FREE' : `₹${course.price}`}
+              </span>
+            </div>
+          </div>
 
           <h3
             className="text-base font-bold capitalize tracking-tight line-clamp-2 leading-snug min-h-[2.75rem] mb-2.5"
@@ -294,6 +285,10 @@ const CourseCard = memo(({ course, colors }) => {
 
 const PopularCourseCard = memo(({ course, colors }) => {
   const router = useRouter();
+  const [thumbError, setThumbError] = useState(false);
+
+  const hasThumb = Boolean(course.icon) && !thumbError;
+  const isFree = course.priceType === 'free' || Number(course.price) === 0;
 
   const handleCourseClick = () => {
     try {
@@ -307,34 +302,58 @@ const PopularCourseCard = memo(({ course, colors }) => {
   return (
     <div
       onClick={handleCourseClick}
-      className="group relative p-5 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg cursor-pointer"
-      style={CARD_SHADOW_STYLE}
+      className="group relative h-full rounded-[5px] bg-white border border-slate-200 shadow-[0_8px_28px_rgba(0,17,63,0.10)] hover:shadow-[0_18px_42px_rgba(0,17,63,0.18)] overflow-hidden transition-all duration-300 hover:-translate-y-1.5 cursor-pointer flex flex-col"
     >
-      <div className="flex items-start gap-4">
-        <div
-          className="w-16 h-16 p-2.5 rounded-md flex items-center justify-center overflow-hidden shrink-0 border"
-          style={{
-            backgroundColor: colors.bgAccent,
-            borderColor: `${colors.primary}20`,
-          }}
-        >
+      {/* Top 16:9 Course Image (Uncropped, no overlay blocking artwork) */}
+      <div className="relative w-full aspect-video overflow-hidden bg-slate-100 shrink-0">
+        {hasThumb ? (
           <img
             src={course.icon}
             alt={course.title}
-            onError={(e) => {
-              e.target.onerror = null;
-              e.target.src = resolveAssetSrc(php);
-            }}
-            className="w-full h-full object-contain"
+            onError={() => setThumbError(true)}
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             loading="lazy"
           />
-        </div>
-
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center justify-between gap-2 mb-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: colors.primary }}>
+        ) : (
+          <div
+            className="w-full h-full flex flex-col items-center justify-center gap-2 p-4"
+            style={{
+              background: `linear-gradient(135deg, ${colors.secondary} 0%, ${colors.primary} 100%)`,
+            }}
+          >
+            <div className="w-11 h-11 rounded-md bg-white/15 flex items-center justify-center text-white">
+              <BookOpen size={22} />
+            </div>
+            <span className="text-xs font-semibold text-blue-100 tracking-wide uppercase truncate max-w-full">
               {course.category || 'Popular'}
             </span>
+          </div>
+        )}
+      </div>
+
+      {/* Card Body Below Image */}
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+        <div>
+          <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
+            <div className="flex items-center gap-2">
+              <span
+                className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded"
+                style={{
+                  color: colors.primary,
+                  backgroundColor: colors.bgAccent,
+                }}
+              >
+                {course.category || 'Popular'}
+              </span>
+              {course.level && course.level.toLowerCase() !== 'normal' && (
+                <span
+                  className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white"
+                  style={{ backgroundColor: colors.accentOrange }}
+                >
+                  {course.level}
+                </span>
+              )}
+            </div>
             <div className="flex items-center gap-1">
               <Star size={13} className="fill-amber-400 text-amber-500" />
               <span className="text-xs font-bold" style={{ color: colors.textPrimary }}>
@@ -343,29 +362,42 @@ const PopularCourseCard = memo(({ course, colors }) => {
             </div>
           </div>
 
-          <h3 className="text-lg font-bold mb-1.5 line-clamp-1" style={{ color: colors.textPrimary }}>
+          <h3
+            className="text-base sm:text-lg font-bold mb-1.5 line-clamp-2 leading-snug"
+            style={{ color: colors.textPrimary }}
+          >
             {course.title}
           </h3>
 
-          <p className="text-sm leading-relaxed mb-3 line-clamp-2" style={{ color: colors.textSecondary }}>
+          <p className="text-sm leading-relaxed line-clamp-2" style={{ color: colors.textSecondary }}>
             {course.desc}
           </p>
+        </div>
 
-          <div className="flex items-center justify-between pt-3 border-t" style={{ borderColor: colors.divider }}>
-            <span className="text-xs font-medium" style={{ color: colors.textSecondary }}>
-              {course.duration}
-            </span>
-            <a
-              href={PLAY_STORE_URL}
-              target="_blank"
-              rel="noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="text-xs font-semibold px-3.5 py-1.5 rounded-md transition-all hover:opacity-90"
-              style={{ color: colors.white, backgroundColor: colors.primary }}
+        <div className="flex items-center justify-between pt-3 border-t" style={{ borderColor: colors.divider }}>
+          <div className="flex items-center gap-3">
+            <span
+              className="text-sm font-extrabold"
+              style={{ color: isFree ? colors.accentGreen : colors.primary }}
             >
-              Get On App
-            </a>
+              {isFree ? 'FREE' : `₹${course.price}`}
+            </span>
+            {course.duration && (
+              <span className="text-xs font-medium" style={{ color: colors.textSecondary }}>
+                • {course.duration}
+              </span>
+            )}
           </div>
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="text-xs font-semibold px-3.5 py-1.5 rounded-md transition-all hover:opacity-90"
+            style={{ color: colors.white, backgroundColor: colors.primary }}
+          >
+            Get On App
+          </a>
         </div>
       </div>
     </div>
@@ -537,7 +569,7 @@ const Home = () => {
 
       {/* Featured Courses Section */}
       <section className={`${CONTAINER_CLASS} py-8 sm:py-10`}>
-        <ScrollReveal direction="left" className="relative mb-6 text-center">
+        <ScrollReveal direction="left" className="mb-6 text-center">
           <div className="max-w-2xl mx-auto">
             <div
               className="inline-flex items-center gap-2 px-3 py-1 rounded-md mb-2.5"
@@ -558,60 +590,59 @@ const Home = () => {
               Industry-relevant courses designed by tech leaders to help you advance your career
             </p>
           </div>
-
-          <div className="mt-4 md:mt-0 md:absolute md:right-0 md:bottom-0 flex items-center justify-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              aria-label="Previous courses"
-              onClick={handlePrev}
-              className="w-10 h-10 rounded-lg flex items-center justify-center transition-all hover:shadow-md cursor-pointer border"
-              style={{
-                backgroundColor: colors.white,
-                borderColor: colors.border,
-                color: colors.primary,
-                boxShadow: '0 2px 8px rgba(0, 17, 63, 0.05)',
-              }}
-            >
-              <ChevronRight size={20} className="rotate-180" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next courses"
-              onClick={handleNext}
-              className="w-10 h-10 rounded-lg flex items-center justify-center transition-all hover:shadow-md cursor-pointer border"
-              style={{
-                backgroundColor: colors.white,
-                borderColor: colors.border,
-                color: colors.primary,
-                boxShadow: '0 2px 8px rgba(0, 17, 63, 0.05)',
-              }}
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
         </ScrollReveal>
 
-        <ScrollReveal direction="right" delay={80}>
+        <ScrollReveal direction="right" delay={80} className="relative">
+          <button
+            type="button"
+            aria-label="Previous courses"
+            onClick={handlePrev}
+            className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:shadow-lg hover:scale-105 cursor-pointer border absolute left-1 sm:-left-3 xl:-left-5 top-1/2 -translate-y-1/2 z-20"
+            style={{
+              backgroundColor: colors.white,
+              borderColor: colors.border,
+              color: colors.primary,
+              boxShadow: '0 4px 14px rgba(0, 17, 63, 0.12)',
+            }}
+          >
+            <ChevronRight size={20} className="rotate-180" />
+          </button>
+
           <Swiper
             onSwiper={(swiper) => (swiperRef.current = swiper)}
-          modules={[Autoplay, Navigation]}
-          spaceBetween={18}
-          slidesPerView={1}
-          autoplay={{ delay: 5000, disableOnInteraction: false }}
-          navigation={false}
-          breakpoints={{
-            640: { slidesPerView: 2 },
-            1024: { slidesPerView: 3 },
-            1280: { slidesPerView: 4 },
-          }}
-          className="pb-4 [&_.swiper-wrapper]:items-stretch"
-        >
-          {courses.map((course, index) => (
-            <SwiperSlide key={course._id || index} className="!h-auto flex">
-              <CourseCard course={course} colors={colors} />
-            </SwiperSlide>
-          ))}
+            modules={[Autoplay, Navigation]}
+            spaceBetween={18}
+            slidesPerView={1}
+            autoplay={{ delay: 5000, disableOnInteraction: false }}
+            navigation={false}
+            breakpoints={{
+              640: { slidesPerView: 2 },
+              1024: { slidesPerView: 3 },
+              1280: { slidesPerView: 4 },
+            }}
+            className="pb-4 [&_.swiper-wrapper]:items-stretch"
+          >
+            {courses.map((course, index) => (
+              <SwiperSlide key={course._id || index} className="!h-auto flex">
+                <CourseCard course={course} colors={colors} />
+              </SwiperSlide>
+            ))}
           </Swiper>
+
+          <button
+            type="button"
+            aria-label="Next courses"
+            onClick={handleNext}
+            className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:shadow-lg hover:scale-105 cursor-pointer border absolute right-1 sm:-right-3 xl:-right-5 top-1/2 -translate-y-1/2 z-20"
+            style={{
+              backgroundColor: colors.white,
+              borderColor: colors.border,
+              color: colors.primary,
+              boxShadow: '0 4px 14px rgba(0, 17, 63, 0.12)',
+            }}
+          >
+            <ChevronRight size={20} />
+          </button>
         </ScrollReveal>
       </section>
 
@@ -630,12 +661,12 @@ const Home = () => {
             </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {popularCoursesList.map((course, idx) => (
               <ScrollReveal
                 key={course._id || idx}
-                direction={idx % 2 === 0 ? 'left' : 'right'}
-                delay={(idx % 2) * 100}
+                direction="up"
+                delay={(idx % 3) * 80}
                 className="h-full"
               >
                 <PopularCourseCard course={course} colors={colors} />
@@ -647,32 +678,14 @@ const Home = () => {
 
       {/* About App Section */}
       <section className="w-full bg-slate-50/70 border-y" style={{ borderColor: colors.divider }}>
-        <div className={`${CONTAINER_CLASS} py-8 sm:py-10`}>
+        <div className={`${CONTAINER_CLASS} py-3 sm:py-4`}>
           <div
-            className="rounded-lg p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+            className="rounded-lg p-3 sm:p-5 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"
             style={CARD_SHADOW_STYLE}
           >
             {/* Mobile Phone Mockup Frame */}
             <ScrollReveal direction="left" className="lg:col-span-5 flex justify-center">
-              <div className="relative w-[270px] sm:w-[300px] h-[510px] sm:h-[550px] bg-slate-900 rounded-[28px] p-3 shadow-xl border-4 border-slate-800 flex flex-col justify-between">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-5 bg-slate-900 rounded-b-xl z-30 flex items-center justify-center gap-2">
-                  <div className="w-10 h-1 bg-slate-700 rounded-full" />
-                  <div className="w-2 h-2 bg-slate-800 rounded-full border border-slate-700" />
-                </div>
-
-                <div className="w-full h-full bg-black rounded-[20px] overflow-hidden relative z-10 border border-slate-800/80">
-                  <video
-                    src="/videos/advertise-video.mp4"
-                    className="w-full h-full object-cover"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                  />
-                </div>
-
-                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-24 h-1 bg-white/40 rounded-full z-30" />
-              </div>
+              <PhoneVideoShowcase sizeClass="w-[245px] sm:w-[270px]" />
             </ScrollReveal>
 
             {/* App Details & Download CTA Content */}

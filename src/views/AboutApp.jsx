@@ -6,6 +6,7 @@ import Footer from '../components/Footer';
 import PageHero from '../components/PageHero';
 import SubscriptionPlansSection from '../components/SubscriptionPlansSection';
 import ScrollReveal from '../components/ScrollReveal';
+import PhoneVideoShowcase from '../components/PhoneVideoShowcase';
 import {
   Smartphone,
   BookOpen,
@@ -270,23 +271,7 @@ const AboutApp = () => {
         highlight="CodersAdda App"
         description="A modern developer learning platform built for students, coders, and professionals to master practical tech skills through courses, e-books, tests, and verified jobs."
         rightContent={
-          <div className="relative w-[225px] sm:w-[250px] h-[370px] sm:h-[405px] bg-slate-900 rounded-[26px] p-2.5 shadow-2xl border-4 border-slate-800 flex flex-col justify-between">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-slate-900 rounded-b-xl z-30 flex items-center justify-center gap-1.5">
-              <div className="w-8 h-0.5 bg-slate-700 rounded-full" />
-              <div className="w-2 h-2 bg-slate-800 rounded-full border border-slate-700" />
-            </div>
-            <div className="w-full h-full bg-black rounded-[20px] overflow-hidden relative z-10 border border-slate-800/80">
-              <video
-                src="/videos/advertise-video.mp4"
-                className="w-full h-full object-cover"
-                autoPlay
-                loop
-                muted
-                playsInline
-              />
-            </div>
-            <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-24 h-1 bg-white/40 rounded-full z-30" />
-          </div>
+          <PhoneVideoShowcase sizeClass="w-[215px] sm:w-[235px]" />
         }
       >
         <div className="grid grid-cols-3 gap-3 mb-6 max-w-md">

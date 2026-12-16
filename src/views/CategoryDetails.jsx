@@ -7,7 +7,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useTheme } from "../context/ThemeContext";
 import { fetchCourseById } from "../apis/websiteApi";
-import { resolveAssetSrc } from "../utils/courseCategoryHelpers";
+import { normalizeMediaUrl, resolveAssetSrc } from "../utils/courseCategoryHelpers";
 import {
   BookOpen,
   Clock,
@@ -39,10 +39,11 @@ import unreal from "../assets/unreal.png";
 import hero from "../assets/12.png";
 
 const getCategoryIcon = (title = '', backendIcon) => {
-  if (backendIcon && typeof backendIcon === 'string' && backendIcon.trim() !== '') {
-    return backendIcon;
+  const normalized = normalizeMediaUrl(backendIcon);
+  if (normalized) {
+    return normalized;
   }
-  const lowerTitle = title.toLowerCase();
+  const lowerTitle = String(title || '').toLowerCase();
   if (lowerTitle.includes('python')) return resolveAssetSrc(python);
   if (lowerTitle.includes('php')) return resolveAssetSrc(php);
   if (lowerTitle.includes('wordpress') || lowerTitle.includes('worldpress')) return resolveAssetSrc(wordpress);
@@ -359,37 +360,105 @@ const CategoryDetails = () => {
 
   const stateData = staticPreset || loadedCourse;
 
+  const toText = (val, fallback = '') => {
+    if (typeof val === 'string') return val.trim() || fallback;
+    if (typeof val === 'number') return String(val);
+    if (val && typeof val === 'object') {
+      return toText(val.name || val.title || val.fullName || val.label, fallback);
+    }
+    return fallback;
+  };
+
+  const resolvedTitle = toText(stateData?.title || stateData?.name, 'Programming Course');
+  const resolvedCategory =
+    typeof stateData?.category === 'string'
+      ? stateData.category.trim() || 'Software Engineering'
+      : toText(stateData?.category, toText(stateData?.technology || stateData?.name, 'Software Engineering'));
+
+  const resolvedThumbnail = normalizeMediaUrl(
+    stateData?.icon ||
+      stateData?.thumbnail?.url ||
+      stateData?.thumbnail?.localUrl ||
+      stateData?.image?.url ||
+      stateData?.image?.localUrl
+  );
+
+  const resolvedInstructor = toText(
+    stateData?.author || stateData?.instructor?.fullName || stateData?.instructor?.name,
+    'Er. Gopal Sir'
+  );
+  const resolvedInstructorImg = normalizeMediaUrl(
+    stateData?.authorImg ||
+      stateData?.instructor?.profilePicture?.url ||
+      stateData?.instructor?.profilePicture?.localUrl
+  );
+
+  const resolvedPrice =
+    stateData?.priceType === 'paid' && Number(stateData?.price) > 0
+      ? `₹${stateData.price} on Mobile App`
+      : toText(stateData?.price && typeof stateData.price === 'string' ? stateData.price : '', 'Free on Mobile App');
+
+  const resolvedWhatYouWillLearn =
+    Array.isArray(stateData?.whatYouWillLearn) && stateData.whatYouWillLearn.length > 0
+      ? stateData.whatYouWillLearn.map((item) => toText(item)).filter(Boolean)
+      : [
+          'Comprehensive mastery of core concepts',
+          'Build real-world portfolio projects',
+          'Prepare for technical interviews',
+          'Earn industry-recognized certificate',
+        ];
+
+  const resolvedModules =
+    Array.isArray(stateData?.curriculum) && stateData.curriculum.length > 0
+      ? stateData.curriculum
+          .filter((mod) => mod?.isActive !== false)
+          .map((mod, idx) => ({
+            title: toText(mod?.title || mod?.topic, `Module ${idx + 1}`),
+            lessons: Array.isArray(mod?.lessons)
+              ? mod.lessons.map((les) => toText(les?.title || les)).filter(Boolean)
+              : [],
+          }))
+      : Array.isArray(stateData?.modules) && stateData.modules.length > 0
+        ? stateData.modules
+        : [
+            {
+              title: 'Module 1: Getting Started & Core Concepts',
+              lessons: ['Introduction & Environment Setup', 'Core Syntax & Best Practices', 'Building First Hands-on Project'],
+            },
+            {
+              title: 'Module 2: Advanced Topics & Deployment',
+              lessons: ['API Integration & Data Handling', 'Performance Optimization', 'Final Capstone Project & Certification'],
+            },
+          ];
+
   const category = {
-    title: stateData?.title || stateData?.name || "Programming Course",
-    category: stateData?.category || stateData?.name || "Software Engineering",
-    desc: stateData?.desc || stateData?.description || "Master this course with hands-on projects, expert mentorship, and practical coding exercises.",
-    icon: getCategoryIcon(stateData?.title || stateData?.name || '', stateData?.icon || stateData?.image?.url || stateData?.image?.localUrl),
-    instructor: stateData?.author || stateData?.instructor?.fullName || "Er. Gopal sir",
-    instructorRole: "Senior Tech Instructor",
-    rating: stateData?.rating || 4.8,
-    reviewsCount: "500+",
-    students: "5,000+",
-    duration: stateData?.duration || "Self-Paced",
-    level: stateData?.level || "All Levels",
-    language: "Hindi / English",
-    price: "Free on Mobile App",
-    promoVideo: stateData?.promoVideo?.url || stateData?.promoVideo?.localUrl || null,
-    modules: [
-      {
-        title: "Module 1: Getting Started & Core Concepts",
-        lessons: ["Introduction & Environment Setup", "Core Syntax & Best Practices", "Building First Hands-on Project"],
-      },
-      {
-        title: "Module 2: Advanced Topics & Deployment",
-        lessons: ["API Integration & Data Handling", "Performance Optimization", "Final Capstone Project & Certification"],
-      },
-    ],
-    whatYouWillLearn: [
-      "Comprehensive mastery of core concepts",
-      "Build real-world portfolio projects",
-      "Prepare for technical interviews",
-      "Earn industry-recognized certificate",
-    ],
+    title: resolvedTitle,
+    category: resolvedCategory,
+    desc: toText(
+      stateData?.desc || stateData?.description,
+      'Master this course with hands-on projects, expert mentorship, and practical coding exercises.'
+    ),
+    icon: getCategoryIcon(resolvedTitle, resolvedThumbnail),
+    hasCourseBanner: Boolean(resolvedThumbnail),
+    instructor: resolvedInstructor,
+    instructorImg: resolvedInstructorImg || resolveAssetSrc(hero),
+    instructorRole: toText(stateData?.instructorRole || stateData?.instructor?.role, 'Senior Tech Instructor'),
+    rating: Number(stateData?.rating) > 0 ? stateData.rating : 4.8,
+    reviewsCount:
+      Array.isArray(stateData?.reviews) && stateData.reviews.length > 0
+        ? String(stateData.reviews.length)
+        : toText(stateData?.reviewsCount, '500+'),
+    students:
+      Number(stateData?.totalStudents ?? stateData?.studentsCount) > 0
+        ? String(stateData?.totalStudents ?? stateData?.studentsCount)
+        : toText(stateData?.students, '5,000+'),
+    duration: toText(stateData?.duration, 'Self-Paced'),
+    level: toText(stateData?.level || stateData?.badge, 'All Levels'),
+    language: 'Hindi / English',
+    price: resolvedPrice,
+    promoVideo: normalizeMediaUrl(stateData?.promoVideo?.url || stateData?.promoVideo?.localUrl) || null,
+    modules: resolvedModules,
+    whatYouWillLearn: resolvedWhatYouWillLearn,
   };
 
   return (
@@ -459,6 +528,18 @@ const CategoryDetails = () => {
                     controls
                     controlsList="nodownload"
                     className="w-full h-auto max-h-48 object-contain"
+                  />
+                </div>
+              ) : category.hasCourseBanner ? (
+                <div className="w-full aspect-video rounded-xl overflow-hidden bg-slate-900 shadow-lg">
+                  <img
+                    src={category.icon}
+                    alt={category.title}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = getCategoryIcon(category.title);
+                    }}
+                    className="w-full h-full object-cover"
                   />
                 </div>
               ) : (
@@ -558,7 +639,7 @@ const CategoryDetails = () => {
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Course Instructor</h3>
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-indigo-500 shadow-md shrink-0">
-                  <img src={resolveAssetSrc(hero)} alt={category.instructor} className="w-full h-full object-cover" />
+                  <img src={category.instructorImg} alt={category.instructor} className="w-full h-full object-cover" />
                 </div>
                 <div>
                   <h4 className="font-bold text-base text-slate-900 dark:text-white">{category.instructor}</h4>
