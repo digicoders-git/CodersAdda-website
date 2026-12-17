@@ -44,7 +44,7 @@ export const fetchCourseById = async (id) => {
 
 export const fetchReviews = async () => {
   try {
-    const res = await fetch(`${API_BASE_URL}/review/get?targetPlatform=website&isActive=true&limit=50`);
+    const res = await fetch(`${API_BASE_URL}/review/get?targetPlatform=website&isActive=true&limit=100`, { cache: 'no-store' });
     const data = await res.json();
     if (data.success && Array.isArray(data.data)) {
       return data.data;

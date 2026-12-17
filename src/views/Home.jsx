@@ -43,32 +43,50 @@ const CARD_SHADOW_STYLE = {
 const testimonials = [
   {
     name: 'Mehwish Khan',
-    role: 'Full Stack Developer',
+    role: 'STUDENT',
     text: 'The courses transformed my career. The hands-on projects gave me real-world experience that employers value.',
-    img: 'https://i.pravatar.cc/150?u=mehwish',
+    img: '',
     rating: 5,
   },
   {
     name: 'Elizabeth Jeff',
-    role: 'Senior Developer',
+    role: 'STUDENT',
     text: 'Best learning platform for developers. The mentorship program helped me transition to a senior role.',
-    img: 'https://i.pravatar.cc/150?u=elizabeth',
+    img: '',
     rating: 5,
   },
   {
     name: 'Emily Thomas',
-    role: 'UI/UX Designer',
+    role: 'STUDENT',
     text: 'The design courses are exceptional. I learned industry-standard tools and processes that got me hired.',
-    img: 'https://i.pravatar.cc/150?u=emily',
+    img: '',
     rating: 5,
   },
   {
     name: 'Rajesh Kumar',
-    role: 'Data Scientist',
+    role: 'STUDENT',
     text: 'Python and ML courses are top-notch. The curriculum is perfectly structured for beginners to advanced.',
-    img: 'https://i.pravatar.cc/150?u=rajesh',
+    img: '',
     rating: 5,
   },
+];
+
+const STUDENT_VIDEO_REVIEWS = [
+  { id: 'UgTT2f0TYF0', title: 'Aayush Srivastava from MMIT, Siddharth Nagar - DigiCoders Experience' },
+  { id: 'FTcWHH6Ifg0', title: "DigiCoders Summer Training Review | Roli Verma's Experience" },
+  { id: 'XhS_ddQWn9k', title: 'DigiCoders Summer Training Review | Akanksha Sharma Experience' },
+  { id: '4hwfOZnQf-Y', title: 'DigiCoders Summer Training Review | Anuj Kumar Experience' },
+  { id: '1fjwl1gQ2kU', title: 'DigiCoders Summer Training Review | Arpit Kumar Experience' },
+  { id: 't_IHelmsKO0', title: 'DigiCoders Summer Training Review | Ankit Tiwari Experience' },
+  { id: 'IOuYI8xm6Kg', title: 'DigiCoders Summer Training Review | Prachi Experience' },
+  { id: 'rbqgqIxT7kU', title: 'DigiCoders Summer Training Review | Mayank Pandey Experience' },
+  { id: 'Vyl1ce_SUEk', title: 'DigiCoders Summer Training Review | Sandeep Kumar Experience' },
+  { id: 'YogPyRt5iM8', title: 'DigiCoders Summer Training Review | Krisha Kant Experience' },
+  { id: 'bOqqiwKzAwI', title: 'DigiCoders Summer Training Review | Vikas Yadav Experience' },
+  { id: '6of66qTg4o8', title: 'DigiCoders Summer Training Review | Tanushree Gupta Experience' },
+  { id: 't9yIqJHHwxU', title: 'DigiCoders Summer Training Review | Vaishali Rathaur Experience' },
+  { id: 'Qj0O3DEHtpE', title: 'DigiCoders Summer Training Review | Gayatri Vishwakarma Experience' },
+  { id: 'IF3iGR-cL00', title: 'DigiCoders Summer Training Review | Muskan Sharma Experience' },
 ];
 
 const blogs = [
@@ -407,6 +425,7 @@ const PopularCourseCard = memo(({ course, colors }) => {
 const Home = () => {
   const { colors } = useTheme();
   const swiperRef = useRef(null);
+  const reviewsSwiperRef = useRef(null);
 
   const [courses, setCourses] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -460,6 +479,7 @@ const Home = () => {
 
     if (apiReviews && apiReviews.length > 0) {
       const formattedReviews = apiReviews.map((r) => ({
+        _id: r._id,
         name: r.name,
         role: r.role || 'Student',
         rating: r.rating || 5,
@@ -568,7 +588,7 @@ const Home = () => {
       </div>
 
       {/* Featured Courses Section */}
-      <section className={`${CONTAINER_CLASS} py-8 sm:py-10`}>
+      <section id="featured-courses" className={`${CONTAINER_CLASS} py-8 sm:py-10`}>
         <ScrollReveal direction="left" className="mb-6 text-center">
           <div className="max-w-2xl mx-auto">
             <div
@@ -839,13 +859,77 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Student Reviews Section */}
+      {/* Student Video Reviews Section (YouTube Embeds Grid Above Written Reviews) */}
+      <section className="w-full bg-white border-t py-8 sm:py-10" style={{ borderColor: colors.divider }}>
+        <div className={CONTAINER_CLASS}>
+          <ScrollReveal direction="left" className="relative mb-7 text-center">
+            <div className="max-w-2xl mx-auto">
+              <div
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-md mb-2.5"
+                style={{
+                  backgroundColor: colors.bgAccent,
+                  border: `1px solid ${colors.primary}20`,
+                }}
+              >
+                <Sparkles size={13} style={{ color: colors.accentOrange }} />
+                <span className="text-xs font-semibold tracking-wide" style={{ color: colors.primary }}>
+                  STUDENT VIDEO STORIES
+                </span>
+              </div>
+              <h2 className={SECTION_HEADING_CLASS} style={{ color: colors.textPrimary }}>
+                Hear From Our <span style={{ color: colors.primary }}>Training Achievers</span>
+              </h2>
+              <p className="text-sm sm:text-base mt-1.5" style={{ color: colors.textSecondary }}>
+                Watch real summer training &amp; internship experiences shared by our students on YouTube
+              </p>
+            </div>
+            <a
+              href="https://www.youtube.com/@digicoders"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 md:mt-0 md:absolute md:right-0 md:bottom-0 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 hover:shadow-md inline-flex items-center gap-2 cursor-pointer shrink-0 border"
+              style={{
+                backgroundColor: colors.bgAccent,
+                color: colors.primary,
+                borderColor: `${colors.primary}25`,
+              }}
+            >
+              <span>Visit YouTube Channel</span>
+              <ArrowRight size={15} />
+            </a>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {STUDENT_VIDEO_REVIEWS.map((video, idx) => (
+              <ScrollReveal
+                key={video.id}
+                direction="up"
+                delay={(idx % 3) * 80}
+              >
+                <div className="w-full aspect-video rounded-[5px] overflow-hidden border border-slate-200 bg-slate-950 shadow-[0_8px_24px_rgba(0,17,63,0.10)] hover:shadow-[0_16px_38px_rgba(0,17,63,0.18)] transition-all duration-300 hover:-translate-y-1">
+                  <iframe
+                    src={`https://www.youtube.com/embed/${video.id}?rel=0`}
+                    title={video.title}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="w-full h-full border-0"
+                  />
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Student Reviews Section (Aligned with Navbar, 4 Cards Per Row) */}
       <section
         ref={reviewsSectionRef}
-        className="w-full bg-slate-50/70 border-t"
+        className="w-full bg-slate-50/70 border-t py-8 sm:py-10"
         style={{ borderColor: colors.divider }}
       >
-        <div className={`${CONTAINER_CLASS} py-8 sm:py-10`}>
+        <div className={CONTAINER_CLASS}>
           <ScrollReveal direction="right" className="relative mb-6 text-center">
             <div className="max-w-2xl mx-auto">
               <h2 className={SECTION_HEADING_CLASS} style={{ color: colors.textPrimary }}>
@@ -866,70 +950,128 @@ const Home = () => {
             </button>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {(reviews.length > 0 ? reviews : testimonials).map((item, idx) => (
-              <ScrollReveal
-                key={idx}
-                direction={idx % 2 === 0 ? 'left' : 'right'}
-                delay={(idx % 4) * 80}
-                className="h-full"
-              >
-                <div
-                  className="p-4 sm:p-5 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between h-full"
-                  style={CARD_SHADOW_STYLE}
-                >
-                <div>
-                  <div className="flex items-center gap-1 mb-3">
-                    {[...Array(item.rating || 5)].map((_, i) => (
-                      <Star key={i} size={15} fill="#F59E0B" className="text-amber-500" />
-                    ))}
-                  </div>
-                  <p
-                    className="text-sm leading-relaxed mb-4 line-clamp-4"
-                    style={{ color: colors.textSecondary }}
+          <div className="relative">
+            {(() => {
+              const reviewSlides =
+                reviews.length > 0 ? reviews : [...testimonials, ...testimonials];
+              return (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous reviews"
+                    onClick={() => reviewsSwiperRef.current?.slidePrev()}
+                    className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:shadow-lg hover:scale-105 cursor-pointer border absolute left-1 sm:-left-3 xl:-left-5 top-1/2 -translate-y-1/2 z-20"
+                    style={{
+                      backgroundColor: colors.white,
+                      borderColor: colors.border,
+                      color: colors.primary,
+                      boxShadow: '0 4px 14px rgba(0, 17, 63, 0.12)',
+                    }}
                   >
-                    &ldquo;{item.text}&rdquo;
-                  </p>
-                </div>
+                    <ChevronRight size={20} className="rotate-180" />
+                  </button>
 
-                <div
-                  className="flex items-center gap-3 pt-3 border-t"
-                  style={{ borderColor: colors.divider }}
-                >
-                  {item.img ? (
-                    <img
-                      src={item.img}
-                      alt={item.name}
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                      className="w-9 h-9 rounded-md object-cover border shrink-0"
-                      style={{ borderColor: colors.border }}
-                    />
-                  ) : (
-                    <div
-                      className="w-9 h-9 rounded-md flex items-center justify-center text-xs font-bold shrink-0 border"
-                      style={{
-                        backgroundColor: colors.primaryLight,
-                        color: colors.primary,
-                        borderColor: `${colors.primary}25`,
-                      }}
-                    >
-                      {getInitials(item.name)}
-                    </div>
-                  )}
-                  <div className="min-w-0">
-                    <h4 className="font-bold text-sm truncate" style={{ color: colors.textPrimary }}>
-                      {item.name}
-                    </h4>
-                    <p className="text-xs font-medium truncate" style={{ color: colors.textSecondary }}>
-                      {item.role}
-                    </p>
-                  </div>
-                </div>
-                </div>
-              </ScrollReveal>
-            ))}
+                  <Swiper
+                    key={`reviews-${reviewSlides.length}-${reviews.length > 0 ? 'live' : 'fallback'}`}
+                    onSwiper={(swiper) => (reviewsSwiperRef.current = swiper)}
+                    modules={[Autoplay, Navigation]}
+                    spaceBetween={18}
+                    slidesPerView={1}
+                    loop={true}
+                    speed={750}
+                    autoplay={{
+                      delay: 1800,
+                      disableOnInteraction: false,
+                      pauseOnMouseEnter: true,
+                    }}
+                    navigation={false}
+                    breakpoints={{
+                      640: { slidesPerView: 2 },
+                      1024: { slidesPerView: 3 },
+                      1280: { slidesPerView: 4 },
+                    }}
+                    className="pb-4 [&_.swiper-wrapper]:items-stretch"
+                  >
+                    {reviewSlides.map((item, idx) => {
+                      const topBarColor = idx % 2 === 0 ? '#E06D3B' : '#2E7BA8';
+                      return (
+                        <SwiperSlide key={`${item._id || item.name}-${idx}`} className="!h-auto flex">
+                          <div
+                            className="w-full h-full min-h-[210px] bg-white rounded-[5px] border border-t-[3px] p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(15,23,42,0.10)] flex flex-col justify-start"
+                            style={{
+                              borderColor: '#E2E8F0',
+                              borderTopColor: topBarColor,
+                              boxShadow: '0 6px 22px rgba(15, 23, 42, 0.06)',
+                            }}
+                          >
+                            {/* Top Row: DigiCoders Ring Logo / Avatar + Name & STUDENT Role + Quote Icon */}
+                            <div className="flex items-start justify-between gap-2.5 mb-3.5">
+                              <div className="flex items-center gap-3 min-w-0">
+                                <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+                                  <img
+                                    src={item.img || '/images/digicoders-ring-logo.png'}
+                                    alt={item.name}
+                                    onError={(e) => {
+                                      e.currentTarget.onerror = null;
+                                      e.currentTarget.src = '/images/digicoders-ring-logo.png';
+                                    }}
+                                    className="w-full h-full object-cover rounded-full"
+                                  />
+                                </div>
+                                <div className="min-w-0">
+                                  <h4
+                                    className="font-bold text-sm sm:text-[15px] leading-tight truncate"
+                                    style={{ color: '#0F172A' }}
+                                  >
+                                    {item.name}
+                                  </h4>
+                                  <p
+                                    className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mt-0.5 truncate"
+                                    style={{ color: '#0284C7' }}
+                                  >
+                                    STUDENT
+                                  </p>
+                                </div>
+                              </div>
+
+                              <span
+                                aria-hidden="true"
+                                className="text-2xl font-serif leading-none select-none shrink-0 text-slate-200"
+                              >
+                                &ldquo;&rdquo;
+                              </span>
+                            </div>
+
+                            {/* Italic Review Text */}
+                            <p
+                              className="text-[13px] sm:text-[13.5px] italic leading-relaxed line-clamp-5"
+                              style={{ color: '#475569' }}
+                            >
+                              &ldquo;{item.text}&rdquo;
+                            </p>
+                          </div>
+                        </SwiperSlide>
+                      );
+                    })}
+                  </Swiper>
+
+                  <button
+                    type="button"
+                    aria-label="Next reviews"
+                    onClick={() => reviewsSwiperRef.current?.slideNext()}
+                    className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:shadow-lg hover:scale-105 cursor-pointer border absolute right-1 sm:-right-3 xl:-right-5 top-1/2 -translate-y-1/2 z-20"
+                    style={{
+                      backgroundColor: colors.white,
+                      borderColor: colors.border,
+                      color: colors.primary,
+                      boxShadow: '0 4px 14px rgba(0, 17, 63, 0.12)',
+                    }}
+                  >
+                    <ChevronRight size={20} />
+                  </button>
+                </>
+              );
+            })()}
           </div>
         </div>
       </section>

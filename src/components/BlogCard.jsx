@@ -43,9 +43,9 @@ const BlogCard = memo(({ blog, colors }) => {
   return (
     <Link
       href={blogTarget ? `/blog/${blogTarget}` : '/blogs'}
-      className="group h-full flex flex-col justify-between bg-white rounded-none overflow-hidden border transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(0,17,63,0.16)] cursor-pointer"
+      className="group h-full flex flex-col justify-between bg-white rounded-[5px] overflow-hidden border transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(0,17,63,0.16)] cursor-pointer"
       style={{
-        borderRadius: 0,
+        borderRadius: 5,
         borderColor: '#E2E8F0',
         boxShadow: '0 10px 30px rgba(0, 17, 63, 0.09), 0 2px 8px rgba(0, 17, 63, 0.04)',
         fontFamily: "'Roboto', sans-serif",

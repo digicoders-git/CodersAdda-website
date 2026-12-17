@@ -68,3 +68,62 @@ section:nth-child(odd) .animate-fade-slide {
 section:nth-child(even) .animate-fade-slide {
   animation-delay: 0.2s;
 }
+
+@keyframes heroFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes heroOrbitPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes heroOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroOrbitCounterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-hero-float {
+  animation: heroFloatSlow 4.2s ease-in-out infinite;
+}
+
+.animate-hero-orbit {
+  animation: heroOrbitPulse 5s ease-in-out infinite;
+}
+
+.animate-orbit-spin {
+  animation: heroOrbitSpin 28s linear infinite;
+}
+
+.animate-orbit-counter {
+  animation: heroOrbitCounterSpin 28s linear infinite;
+}
+
+.hero-orbit-group:hover .animate-orbit-spin,
+.hero-orbit-group:hover .animate-orbit-counter {
+  animation-play-state: paused;
+}
