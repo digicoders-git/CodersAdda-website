@@ -61,8 +61,13 @@ const ContactUs = () => {
     try {
       const response = await createSupportTicket(formData);
       if (response.success) {
+        const ticketToken = response?.data?.ticketToken;
         setStatus('success');
-        setMessageText('Thank you! Your query has been submitted successfully. We will get back to you soon.');
+        setMessageText(
+          `Thank you! Your query has been submitted successfully.${
+            ticketToken ? ` Your Complaint Token: ${ticketToken}.` : ''
+          } We will get back to you soon.`
+        );
         setFormData({
           name: '',
           email: '',

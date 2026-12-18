@@ -542,7 +542,7 @@ const Home = () => {
       formData.append('rating', reviewForm.rating);
       formData.append('description', reviewForm.description);
       formData.append('displayPlatform', 'both');
-      formData.append('status', 'Disabled');
+      formData.append('status', 'Active');
 
       if (reviewForm.imageFile) {
         formData.append('image', reviewForm.imageFile);
@@ -553,6 +553,7 @@ const Home = () => {
         setIsReviewModalOpen(false);
         setIsSuccessModalOpen(true);
         setReviewForm({ name: '', role: 'Student', rating: 5, description: '', image: null });
+        loadDynamicData();
       } else {
         setReviewMessage({ type: 'error', text: res.message || 'Failed to submit review' });
       }
